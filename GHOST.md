@@ -10,7 +10,7 @@
 - 作者: SSP BUGTRAQ（2011 年末公開）
 - 配布先・ネットワーク更新の URL: https://ponapalt.github.io/bonsyou/ （GitHub Pages。nar は GitHub Releases の `latest`）
 - 元にしたテンプレート: YAYA ゴーストテンプレート（紺野ややめ）。辞書の `AYATEMPLATE.*` は、そのテンプレート由来の共通処理
-- SHIORI: YAYA 6（`yaya.dll` 6.8.6.0 = Tc608-6）。辞書の文字コードは UTF-8（`descript.txt` と `readme.txt` と `install.txt` だけ Shift_JIS）
+- SHIORI: YAYA 6（`yaya.dll` 6.8.6.0 = Tc608-6）。辞書の文字コードは UTF-8（`ghost/master/descript.txt`、`readme.txt`、`install.txt`、`shell/master/surfacetable.txt` だけ Shift_JIS）
 - YAYA の仕様書: https://yaya-shiori.github.io/yaya-docs/
 
 もともと SVN（`svn://svn.shillest.net/bonsyou/trunk`、r6 以降の作業コピー）で管理していたものを、GitHub に移した。
@@ -69,5 +69,4 @@
 
 ## 独自のルール
 
-- システム辞書（`ghost/master/dic/system/`）を直接編集しない。
-- `descript.txt`、`readme.txt`、`install.txt` は Shift_JIS のまま。文字コードを変えない。
+（このゴーストの開発で、エージェントに守ってほしいこと。まだ書いていない）
