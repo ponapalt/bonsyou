@@ -1,13 +1,13 @@
-charset,Shift_JIS
+charset,UTF-8
 
-name,à/MMOBPG
+name,æ¢µé˜/MMOBPG
 type,ghost
 
 craftman,SSP BUGTRAQ
-craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
+craftmanurl,https://github.com/ponapalt/bonsyou
 
-sakura.name,à
-kero.name,“³–Ø
+sakura.name,æ¢µé˜
+kero.name,æ’æœ¨
 
 sstp.allowunspecifiedsend,1
 

@@ -1,4 +1,4 @@
-charset, Shift_JIS
+charset, UTF-8
 type,ghost
-name,à/MMOBPG
+name,æ¢µé˜/MMOBPG
 directory,bonsyou
