@@ -1,0 +1,11 @@
+//meta info
+type,ghost
+name,梵鐘/MMOBPG
+uuid,g81K/BpjEAzMDX/+csDnCA==
+sakura.name,梵鐘
+kero.name,撞木
+has_terms,0
+craftman,SSP BUGTRAQ
+craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
+homeurl,https://ponapalt.github.io/bonsyou/
+languages,ja

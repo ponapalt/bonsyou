@@ -17,3 +17,5 @@ shiori,yaya.dll
 
 homeurl,https://ponapalt.github.io/bonsyou/
 
+metainfo,https://raw.githubusercontent.com/ponapalt/bonsyou/master/.ukagaka/
+githubrepo,https://github.com/ponapalt/bonsyou
