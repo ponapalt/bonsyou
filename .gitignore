@@ -1,0 +1,12 @@
+updates2.dau
+updates.txt
+*.nar
+/build/
+profile/
+var/
+yaya_variable.cfg
+Thumbs.db
+*.bak
+*.tmp
+ngm.dat
+*.spx

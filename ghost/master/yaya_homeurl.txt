@@ -9,6 +9,6 @@
 //------------------------------------------------------------------------------
 On_homeurl
 {
-	"http://ms.shillest.net/ghost/bonsyou/"
+	"https://ponapalt.github.io/bonsyou/"
 }
 

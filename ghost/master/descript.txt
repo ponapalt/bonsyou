@@ -15,5 +15,5 @@ icon,icon.ico
 
 shiori,yaya.dll
 
-homeurl,http://ms.shillest.net/ghost/bonsyou/
+homeurl,https://ponapalt.github.io/bonsyou/
 
