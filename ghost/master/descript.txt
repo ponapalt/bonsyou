@@ -1,0 +1,19 @@
+charset,Shift_JIS
+
+name,ûêè‡/MMOBPG
+type,ghost
+
+craftman,SSP BUGTRAQ
+craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
+
+sakura.name,ûêè‡
+kero.name,ì≥ñÿ
+
+sstp.allowunspecifiedsend,1
+
+icon,icon.ico
+
+shiori,yaya.dll
+
+homeurl,http://ms.shillest.net/ghost/bonsyou/
+

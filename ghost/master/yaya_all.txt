@@ -1,0 +1,381 @@
+//------------------------------------------------------------------------------
+//初期化
+//------------------------------------------------------------------------------
+OnSystemLoad.BS
+{
+	GongLock = 0
+	GongAuto = 0
+	LastGong = 0
+	mouse_gesture_array = IARRAY
+	ERASEVAR('mouse_gesture_circle_count')
+	if ISVAR('GongEffect') == 0 {
+		GongEffect = 1
+	}
+	SurfaceWidth = 200
+	SurfaceHeight = 300
+}
+
+OnFirstBoot
+{
+	OnBoot
+}
+
+OnGhostChanged
+{
+	OnBoot
+}
+
+OnGhostCalled
+{
+	OnBoot
+}
+
+OnBoot
+{
+	"\0\s[0]\1\s[10]\![get,property,OnBSSurfaceRect,currentghost.scope(0).rect]"
+}
+
+OnBSSurfaceRect
+{
+	ProcessSurfaceRect
+	
+	"\w5\1\![set,zorder,1,0]\![move,--X=-%(SurfaceWidth),--Y=0,--base=0,--base-offset=base.base,--move-offset=base.base]"
+}
+
+ProcessSurfaceRect
+{
+	_a = SPLIT(reference[0],",",4)
+	SurfaceWidth = TOINT(_a[2]) - TOINT(_a[0])
+	SurfaceHeight = TOINT(_a[3]) - TOINT(_a[1])
+}
+
+OnClose
+{
+	"\-"
+}
+
+//------------------------------------------------------------------------------
+//マウスジェスチャ
+//------------------------------------------------------------------------------
+OnMouseGesture
+{
+	//r0 0/1  r1 Mouse  r2 MouseHit  r3 Start   r4 StartHit   r5 direction
+	if reference[5] == 'end' {
+		if ARRAYSIZE(mouse_gesture_array) >= 2 {
+			if 'right' _in_ mouse_gesture_array[1] && 'left' _in_ mouse_gesture_array[0] {
+				DoGongEx
+				return
+			}
+			if 'right' _in_ mouse_gesture_array[0] && 'left' _in_ mouse_gesture_array[1] {
+				DoGongEx
+				return
+			}
+		}
+		return
+	}
+	
+	if ISVAR('mouse_gesture_array') == 0 {
+		mouse_gesture_array = IARRAY
+	}
+	mouse_gesture_array ,= reference[5]
+}
+
+//------------------------------------------------------------------------------
+//鳴らすメイン
+//------------------------------------------------------------------------------
+DoGongEx
+{
+	if GongAuto {
+		"\0\_q自動モードを解除して下さい。"
+		return
+	}
+	if GongLock {
+		"\0\_q連続では鳴らせません。"
+		return
+	}
+	mouse_gesture_array = IARRAY
+	DoGong
+}
+
+DoGong
+{
+	GongLock = 1
+	LastGong = GETSECCOUNT() + RAND(3) //ばらけさせる
+	"\![get,property,OnBSSurfaceRectGong,currentghost.scope(0).rect]"
+}
+
+OnBSSurfaceRectGong
+{
+	ProcessSurfaceRect
+
+	"\1\![set,zorder,1,0]\![move,--X=-%(SurfaceWidth),--Y=0,--base=0,--base-offset=base.base,--move-offset=base.base]\i[100]\_w[410]\![sound,play,bonsyou.wav]\0\i[2000]"
+	--
+	if GongEffect {
+		"\i[200]"
+	}
+}
+
+OnShellScaling
+{
+	"\C\![get,property,OnBSSurfaceRectScaling,currentghost.scope(0).rect]"
+}
+
+OnBSSurfaceRectScaling : void
+{
+	ProcessSurfaceRect
+}
+
+OnSoundStop
+{
+	if 'bonsyou' _in_ reference[0] {
+		GongLock = 0
+		"\![execute,http-get,http://ms.shillest.net/resource/bonsyou_count.cgi,--async=OnCountComplete,--file=bonsyou.txt]"
+		return
+	}
+}
+
+OnCountComplete
+{
+	void FOPEN('var/bonsyou.txt','r')
+	_r = FREAD('var/bonsyou.txt')
+	void FCLOSE('var/bonsyou.txt')
+	_r = TOINT(_r)
+	
+	_array = GETTIME()
+	
+	"\0\_q\![set,balloontimeout,0]%(STRFORM('$d/$d/$d $d:$02d:$02d',_array[0],_array[1],_array[2],_array[4],_array[5],_array[6]))時点で、\n\n[half]\f[height,24]\f[bold,true]%(_r)\f[default]\n\n[half]の煩悩が消えてゆきました。\nご協力ありがとうございます。"
+}
+
+//------------------------------------------------------------------------------
+//タイマー
+//------------------------------------------------------------------------------
+OnSecondChange
+{
+	if GongAuto {
+		if (GETSECCOUNT() - LastGong) >= 33 {
+			"\C"
+			--
+			DoGong
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+//ドラッグ
+//------------------------------------------------------------------------------
+OnMouseDragEnd
+{
+	if TOINT(reference[3]) <= 1 {
+		"\C\![get,property,OnDragEndProperty,currentghost.scope(0).x,currentghost.scope(0).y,currentghost.scope(1).x,currentghost.scope(1).y]"
+	}
+}
+
+OnDragEndProperty
+{
+	_s0x = TOINT(reference[0])
+	_s0y = TOINT(reference[1])
+	_s1x = TOINT(reference[2])
+	_s1y = TOINT(reference[3])
+	
+	_xdiff = _s0x - _s1x
+	if _xdiff < 0 {
+		_xdiff = 0 - _xdiff
+	}
+	_ydiff = _s0y - _s1y
+	if _ydiff < 0 {
+		_ydiff = 0 - _ydiff
+	}
+	
+	if _xdiff < SurfaceWidth && _ydiff < SurfaceHeight {
+		DoGongEx
+	}
+}
+
+//------------------------------------------------------------------------------
+//メニュー
+//------------------------------------------------------------------------------
+OnMouseDoubleClick
+{
+	'\_q\![set,choicetimeout,0]'
+	--
+	AYATEMPLATE.MenuItem('使い方','OnMenu_Description',0)
+	--
+	if GongAuto {
+		"\n×自動モードを解除して下さい"
+	}
+	elseif GongLock {
+		"\n×連続では鳴らせません"
+	}
+	else {
+		AYATEMPLATE.MenuItem('鳴らしてみる(マウスジェスチャ推奨)','OnMenu_Gong',100)
+	}
+	--
+	if GongAuto {
+		AYATEMPLATE.MenuItem('自動モード(現在ON)','OnMenu_AutoMode',100)
+	}
+	else {
+		AYATEMPLATE.MenuItem('自動モード(現在OFF)','OnMenu_AutoMode',100)
+	}
+	--
+	if GongEffect {
+		AYATEMPLATE.MenuItem('エフェクト(現在ON)','OnMenu_EffectMode',100)
+	}
+	else {
+		AYATEMPLATE.MenuItem('エフェクト(現在OFF)','OnMenu_EffectMode',100)
+	}
+	--
+	AYATEMPLATE.MenuItem('今まで撞かれた数','OnMenu_DispCount',100)
+	--
+	AYATEMPLATE.MenuItem('使用素材について','OnMenu_About',100)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',150)
+}
+
+OnMenu_Close
+{
+	"\0\b[-1]"
+}
+
+OnMenu_Gong
+{
+	DoGongEx
+}
+
+OnMenu_AutoMode
+{
+	if GongAuto {
+		GongAuto = 0
+	}
+	else {
+		GongAuto = 1
+	}
+	DoGong
+	--
+	OnMouseDoubleClick
+}
+
+OnMenu_EffectMode
+{
+	if GongEffect {
+		GongEffect = 0
+	}
+	else {
+		GongEffect = 1
+	}
+}
+
+//------------------------------------------------------------------------------
+//説明
+//------------------------------------------------------------------------------
+OnMenu_Description
+{
+	"\0\_q\b[2]\![set,choicetimeout,0]梵鐘の上で、マウス\f[bold,true]右ボタン\f[bold,false]を押して、\f[bold,true]押したまま右-左、あるいは左-右\f[bold,false]とマウスを動かしたのち、\f[bold,true]ボタンを離す\f[bold,false]と、鐘を撞くことができます。ジェスチャ中はウインドウの外に出てもかまいません。\n\n[half]または、\f[bold,true]鐘木と鐘をドラッグして重ね合わせる\f[bold,false]ことでも、鐘を撞くことができます。\n\n[half]メニューからもできますが、\f[bold,true]上記いずれかによる操作を推奨\f[bold,false]します。\n\n[half]鐘を撞くと、ネット上の煩悩が消えてゆき、今までこの鐘で消えたネット上の煩悩の数がすべて集計され表示されます。\n(MMOBPG = Minimal Multiplayer Online Bonsyou Playing Ghost)\n\n[half]自動モードにすると、1時間に約108回ペース（多少ばらつきます）で撞き続けます。\n\n[half]鐘を撞かずに現在の消えた煩悩の数を知りたい場合は、メニューから表示できます。"
+	--
+	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',100)
+}
+
+//------------------------------------------------------------------------------
+//回数表示
+//------------------------------------------------------------------------------
+OnMenu_DispCount
+{
+	"\![execute,http-get,http://ms.shillest.net/resource/bonsyou_count.txt,--async=OnCountCompleteMenu,--file=bonsyou_now.txt]"
+}
+
+OnCountCompleteMenu
+{
+	void FOPEN('var/bonsyou_now.txt','r')
+	_r = FREAD('var/bonsyou_now.txt')
+	void FCLOSE('var/bonsyou_now.txt')
+	_r = TOINT(_r)
+	
+	_array = GETTIME()
+	
+	"\0\_q%(STRFORM('$d/$d/$d $d:$02d:$02d',_array[0],_array[1],_array[2],_array[4],_array[5],_array[6]))時点で、\n\n[half]\f[height,24]\f[bold,true]%(_r)\f[default]\n\n[half]の煩悩が消えてゆきました。\nご協力ありがとうございます。"
+	--
+	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',100)
+}
+
+//------------------------------------------------------------------------------
+//About
+//------------------------------------------------------------------------------
+OnMenu_About
+{
+	"\_q\0\b[2]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページより、\n\n[half]シェル画像は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)を加工したもの、\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。\n\n[half]その他素材はだいたい生成AIで適当にどうにかしています。"
+	--
+	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',100)
+}
+
+//------------------------------------------------------------------------------
+//ネットワーク更新
+//------------------------------------------------------------------------------
+OnUpdateBegin
+{
+	"\0\_q更新開始。"
+}
+
+OnUpdateReady
+{
+	"\0\_q%(TOINT(reference[0])+1)個のファイルをダウンロードします。"
+}
+
+OnUpdateComplete
+{
+	if reference[0] == "none"
+	{
+		//---- 更新すべきファイルが無かった
+		"\0\s[0]\1\s[10]\0\_q更新ファイルなし。"
+	}
+	else
+	{
+		//---- 実際に更新が完了した
+		"\0\s[0]\1\s[10]\0\0\_q更新正常終了。\![get,property,OnBSSurfaceRectUpdateComplete,currentghost.scope(0).rect]"
+	}
+}
+
+OnBSSurfaceRectUpdateComplete : void
+{
+	ProcessSurfaceRect
+}
+
+OnUpdateFailure
+{
+	"\0\_q更新中に異常発生。"
+}
+
+OnUpdate.OnDownloadBegin
+{
+	"\0\_qファイル「%(reference[0])」をダウンロード。"
+}
+
+OnUpdate.OnMD5CompareBegin
+{
+	"\0\_qファイル確認開始。"
+}
+
+OnUpdate.OnMD5CompareComplete
+{
+	"\0\_qファイル確認完了。"
+}
+
+OnUpdate.OnMD5CompareFailure
+{
+	"\0\_qファイル異常あり。"
+}
+
+On_sakura.recommendsites
+{
+	AYATEMPLATE.LinkMenuConvert(On_sakura.recommendsites_EX)
+}
+
+On_sakura.recommendsites_EX : array
+{
+	'自動撞木 | https://secure02.blue.shared-server.net/www.namsystem.co.jp/pro_autosyumoku.html | '
+	'バーチャル除夜の鐘 | https://jodo.or.jp/joya/ | '
+}

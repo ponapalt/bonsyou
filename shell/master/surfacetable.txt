@@ -1,0 +1,18 @@
+charset,Shift_JIS
+version,1
+
+group,à
+{
+	scope,0
+	
+	0,à
+}
+
+group,“³–Ø
+{
+	scope,1
+	
+	10,“³–Ø
+	11,“³–Ø‰EˆÚ“®
+	12,“³–Ø¶ˆÚ“®
+}
