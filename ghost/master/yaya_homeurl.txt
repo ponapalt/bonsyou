@@ -9,6 +9,6 @@
 //------------------------------------------------------------------------------
 On_homeurl
 {
-	"https://ponapalt.github.io/bonsyou/"
+	"https://ponadocs.shillest.net/bonsyou/"
 }
 

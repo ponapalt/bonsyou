@@ -7,5 +7,5 @@ kero.name,撞木
 has_terms,0
 craftman,SSP BUGTRAQ
 craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
-homeurl,https://ponapalt.github.io/bonsyou/
+homeurl,https://ponadocs.shillest.net/bonsyou/
 languages,ja

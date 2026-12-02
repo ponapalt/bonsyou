@@ -8,7 +8,7 @@
 - 名前: 梵鐘/MMOBPG（install.txt の `directory` は `bonsyou`）
 - キャラクター: `\0` 梵鐘、`\1` 撞木
 - 作者: SSP BUGTRAQ（2011 年末公開）
-- 配布先・ネットワーク更新の URL: https://ponapalt.github.io/bonsyou/ （GitHub Pages。nar は GitHub Releases の `latest`）
+- 配布先・ネットワーク更新の URL: https://ponadocs.shillest.net/bonsyou/ （GitHub Pages。nar は GitHub Releases の `latest`）
 - 元にしたテンプレート: YAYA ゴーストテンプレート（紺野ややめ）。辞書の `AYATEMPLATE.*` は、そのテンプレート由来の共通処理
 - SHIORI: YAYA 6（`yaya.dll` 6.8.6.0 = Tc608-6）。辞書の文字コードは UTF-8（`ghost/master/descript.txt`、`readme.txt`、`install.txt`、`shell/master/surfacetable.txt` だけ Shift_JIS）
 - YAYA の仕様書: https://yaya-shiori.github.io/yaya-docs/

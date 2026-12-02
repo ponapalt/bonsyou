@@ -15,7 +15,7 @@ icon,icon.ico
 
 shiori,yaya.dll
 
-homeurl,https://ponapalt.github.io/bonsyou/
+homeurl,https://ponadocs.shillest.net/bonsyou/
 
 metainfo,https://raw.githubusercontent.com/ponapalt/bonsyou/master/.ukagaka/
 githubrepo,https://github.com/ponapalt/bonsyou
