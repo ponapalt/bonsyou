@@ -8,5 +8,5 @@ has_terms,0
 craftman,SSP BUGTRAQ
 craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
 homeurl,https://ponadocs.shillest.net/bonsyou/
-languages,ja
+languages,Japanese
 tags,all-ages,original,non-human,japanese-style,comedy,除夜の鐘
