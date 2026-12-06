@@ -6,7 +6,7 @@ sakura.name,梵鐘
 kero.name,撞木
 has_terms,0
 craftman,SSP BUGTRAQ
-craftmanurl,http://ssp.shillest.net/ghost.html#bonsyou
+craftmanurl,https://github.com/ponapalt/bonsyou
 homeurl,https://ponadocs.shillest.net/bonsyou/
 languages,Japanese
 tags,all-ages,original,non-human,japanese-style,comedy,除夜の鐘
