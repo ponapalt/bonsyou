@@ -1,18 +1,123 @@
 charset,UTF-8
 version,1
 
+// surfaces.txt などに定義が無く、ここにも無いサーフェスは、一覧に出さない
+option,DisableNoDefineSurfaces
+
 group,梵鐘
 {
 	scope,0
-	
+
 	0,梵鐘
 }
 
 group,撞木
 {
 	scope,1
-	
+
 	10,撞木
-	11,撞木右移動
-	12,撞木左移動
+}
+
+// 撞く動きのコマ (1001 から 1015) と、エフェクト (2001 以降)
+group,__disabled
+{
+	1001,__parts
+	1002,__parts
+	1003,__parts
+	1004,__parts
+	1005,__parts
+	1011,__parts
+	1012,__parts
+	1013,__parts
+	1014,__parts
+	1015,__parts
+	2001,__parts
+	2006,__parts
+	2007,__parts
+	2011,__parts
+	2016,__parts
+	2017,__parts
+	2021,__parts
+	2031,__parts
+	2036,__parts
+	2037,__parts
+	2041,__parts
+	2046,__parts
+	2047,__parts
+	2051,__parts
+	2056,__parts
+	2057,__parts
+	2061,__parts
+	2066,__parts
+	2067,__parts
+	2071,__parts
+	2076,__parts
+	2077,__parts
+	2081,__parts
+	2086,__parts
+	2087,__parts
+	2091,__parts
+	2092,__parts
+	2094,__parts
+	2095,__parts
+	2096,__parts
+	2097,__parts
+	2101,__parts
+	2111,__parts
+	2121,__parts
+	2131,__parts
+	2136,__parts
+	2137,__parts
+	2141,__parts
+	2146,__parts
+	2147,__parts
+	3021,__parts
+	3022,__parts
+	3023,__parts
+	3024,__parts
+	3051,__parts
+	3052,__parts
+	3053,__parts
+	3054,__parts
+	3055,__parts
+	3056,__parts
+	3057,__parts
+	3058,__parts
+	3071,__parts
+	3072,__parts
+	3073,__parts
+	3074,__parts
+	3075,__parts
+	3076,__parts
+	3077,__parts
+	3078,__parts
+	3081,__parts
+	3082,__parts
+	3083,__parts
+	3084,__parts
+	3101,__parts
+	3102,__parts
+	3103,__parts
+	3104,__parts
+	3105,__parts
+	3121,__parts
+	3122,__parts
+	3123,__parts
+	3124,__parts
+	3125,__parts
+	3126,__parts
+	3127,__parts
+	3128,__parts
+	3131,__parts
+	3132,__parts
+	3133,__parts
+	3134,__parts
+	3135,__parts
+	3136,__parts
+	3137,__parts
+	3138,__parts
+	3141,__parts
+	3142,__parts
+	3143,__parts
+	3144,__parts
 }

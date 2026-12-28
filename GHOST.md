@@ -18,6 +18,7 @@
 ## ライセンス
 
 - 辞書、シェル: NYSL / パブリックドメイン（`readme.md`）
+- シェル `shell/master/` の絵は、Claude が書いた Python（`devtools/svg/`）が座標から描く SVG（メニューの画像は除く）。鐘は、以前のシェルの元だった三井寺の弁慶の引き摺り鐘の写真（パブリックドメイン）をお手本にした。文字は Noto Sans JP / Noto Serif JP（SIL OFL）の輪郭を変形したもの
 - システム辞書（yaya-dic）: Public Domain（Unlicense）
 - `yaya.dll`: 同梱の YAYA のライセンスに従う
 
@@ -59,9 +60,41 @@
 | スコープ | キャラクター | 使えるサーフェス |
 |---|---|---|
 | `\0` | 梵鐘 | 0 |
-| `\1` | 撞木 | 10（通常）、11（右移動）、12（左移動）、そのほか撞く動作のアニメーション（`surfaces.txt`） |
+| `\1` | 撞木 | 10（通常）。1001〜1005（引く）と 1011〜1015（撞く）は、撞く動作（animation100）のコマ |
 
-サーフェス番号と表情名は `shell/master/surfacetable.txt`、アニメーションと当たり判定は `shell/master/surfaces.txt`。
+サーフェス番号と表情名は `shell/master/surfacetable.txt`、アニメーションは `shell/master/surfaces.txt`。
+
+### シェルの作り直し
+
+`shell/master/` の `surface*.png` と `surfaces.txt`、`.ukagaka/preview/`、`thumbnail.png` は、道具が作る。**手で直さず、`devtools/svg/` を直して作り直す。**
+
+```
+python devtools/svg/build.py
+```
+
+- 要るもの: Python に fonttools、Pillow、playwright。Chrome。Windows 11 の Noto Sans JP / Noto Serif JP（`C:/Windows/Fonts`）。
+- `bell.py`（鐘と撞木）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
+- 鐘は 200x300、撞木は 260x300 のまま変えない。辞書（`SurfaceWidth` など）と、撞木の先が鐘に当たる位置が、この大きさに合わせてある。
+- `surfacetable.txt` は手で書く。番号を足したら、`__disabled` の一覧にも足す。
+
+### エフェクト
+
+撞くと `\i[2000]` が `\i[2001]`〜`\i[2141]` のどれかを選ぶ（くじの本数は `build.py` の `FX`。「ごーん゛」が 3 分の 1、残りは均等）。鐘の震えは `\i[200]`。
+
+| 番号 | 中身 | 番号 | 中身 |
+|---|---|---|---|
+| 2001 | ごーん゛ | 2081 | 煩悩.exe は応答していません |
+| 2011 | 涅槃状態!! | 2091 | 来年を読み込んでいます…（99% で振り出しに戻る。バーは 2092） |
+| 2021 | SSR のカード枠 | 2101 | 実績解除「年末なのにひとりで鐘」 |
+| 2031 | GREAT | 2111 | 成仏しました |
+| 2041 | FATALITY | 2121 | MISS |
+| 2051 | ホームラン | 2131 | 初日の出（フライング） |
+| 2061 | フルコンボ!! | 2141 | 広告 |
+| 2071 | 108煩悩退散! | | |
+
+絵は 1 枚ずつ（2091 だけ 2 枚）で、登場と退場は定義だけで作る。薄れて消えるものは `pattern` の `--alpha`（SSP 2.8.37 以降）、飛び出しは `element` の `--scaling`（SSP 2.8.73 以降）、読み込みのバーは `element` の `--clipping`。
+
+カード、ホームラン、退散、煩悩.exe、実績、MISS、初日の出、広告は、薄れずに、動くか縮むかして退場する（`build.py` の `EXIT`。コマは 3021 以降）。**鐘の画像（200x300）の外に出るところは、`--clipping` で切る。** 座標も負にしない（SSP がサーフェスの余白を足してしまう）。
 
 ## トークの書き方
 

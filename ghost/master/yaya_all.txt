@@ -305,7 +305,7 @@ OnCountCompleteMenu
 //------------------------------------------------------------------------------
 OnMenu_About
 {
-	"\_q\0\b[2]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページより、\n\n[half]シェル画像は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)を加工したもの、\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。\n\n[half]その他素材はだいたい生成AIで適当にどうにかしています。"
+	"\_q\0\b[2]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページにある素材のお世話になっています。\n\n[half]シェル画像は、\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)をお手本にして、AI(Claude)が書いたPythonが座標から描いたSVGです。\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。\n\n[half]その他素材はだいたい生成AIで適当にどうにかしています。"
 	--
 	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
 	--
