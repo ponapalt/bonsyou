@@ -60,3 +60,15 @@ sakura.bindgroup38.name,鐘,釣鐘まんじゅう
 // 道成寺の炎の揺れ (animation134)
 sakura.bindgroup34.addid,134
 sakura.bindoption0.group,鐘,mustselect
+
+// 撞木の着せ替え。中身は surfaces.txt の surface10 の animation40 から (devtools/svg/rams.py)
+kero.bindgroup40.default,1
+kero.bindgroup40.name,撞木,いつもの撞木
+kero.bindgroup41.name,撞木,冷凍マグロ
+kero.bindgroup42.name,撞木,海老天
+kero.bindgroup43.name,撞木,フランスパン
+kero.bindgroup44.name,撞木,金属バット
+kero.bindgroup45.name,撞木,ピコピコハンマー
+kero.bindgroup46.name,撞木,猫の手
+kero.bindgroup47.name,撞木,大根
+kero.bindoption0.group,撞木,mustselect

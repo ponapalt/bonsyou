@@ -18,7 +18,7 @@ group,撞木
 	10,撞木
 }
 
-// 鐘の着せ替え (1100 から 1124)、撞く動きのコマ (1001 から 1015) と、エフェクト (2001 以降)
+// 鐘の着せ替え (1100 から 1124)、撞木の縄 (1000 から 1015)、縄と撞くものを合わせたコマ (1200 から 1355)、エフェクト (2001 以降)
 group,__disabled
 {
 	1100,__parts
@@ -32,6 +32,103 @@ group,__disabled
 	1108,__parts
 	1114,__parts
 	1124,__parts
+	1000,__parts
+	1200,__parts
+	1201,__parts
+	1202,__parts
+	1203,__parts
+	1204,__parts
+	1205,__parts
+	1206,__parts
+	1207,__parts
+	1208,__parts
+	1209,__parts
+	1210,__parts
+	1215,__parts
+	1220,__parts
+	1221,__parts
+	1222,__parts
+	1223,__parts
+	1224,__parts
+	1225,__parts
+	1226,__parts
+	1227,__parts
+	1228,__parts
+	1229,__parts
+	1230,__parts
+	1235,__parts
+	1240,__parts
+	1241,__parts
+	1242,__parts
+	1243,__parts
+	1244,__parts
+	1245,__parts
+	1246,__parts
+	1247,__parts
+	1248,__parts
+	1249,__parts
+	1250,__parts
+	1255,__parts
+	1260,__parts
+	1261,__parts
+	1262,__parts
+	1263,__parts
+	1264,__parts
+	1265,__parts
+	1266,__parts
+	1267,__parts
+	1268,__parts
+	1269,__parts
+	1270,__parts
+	1275,__parts
+	1280,__parts
+	1281,__parts
+	1282,__parts
+	1283,__parts
+	1284,__parts
+	1285,__parts
+	1286,__parts
+	1287,__parts
+	1288,__parts
+	1289,__parts
+	1290,__parts
+	1295,__parts
+	1300,__parts
+	1301,__parts
+	1302,__parts
+	1303,__parts
+	1304,__parts
+	1305,__parts
+	1306,__parts
+	1307,__parts
+	1308,__parts
+	1309,__parts
+	1310,__parts
+	1315,__parts
+	1320,__parts
+	1321,__parts
+	1322,__parts
+	1323,__parts
+	1324,__parts
+	1325,__parts
+	1326,__parts
+	1327,__parts
+	1328,__parts
+	1329,__parts
+	1330,__parts
+	1335,__parts
+	1340,__parts
+	1341,__parts
+	1342,__parts
+	1343,__parts
+	1344,__parts
+	1345,__parts
+	1346,__parts
+	1347,__parts
+	1348,__parts
+	1349,__parts
+	1350,__parts
+	1355,__parts
 	1001,__parts
 	1002,__parts
 	1003,__parts

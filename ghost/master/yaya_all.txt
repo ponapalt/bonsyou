@@ -13,6 +13,9 @@ OnSystemLoad.BS
 	}
 	SurfaceWidth = 200
 	SurfaceHeight = 300
+	if ISVAR('RamName') == 0 {
+		RamName = 'いつもの撞木'
+	}
 }
 
 OnFirstBoot
@@ -108,11 +111,33 @@ OnBSSurfaceRectGong
 {
 	ProcessSurfaceRect
 
-	"\1\![set,zorder,1,0]\![move,--X=-%(SurfaceWidth),--Y=0,--base=0,--base-offset=base.base,--move-offset=base.base]\i[100]\_w[410]\![sound,play,bonsyou.wav]\0\i[2000]"
+	"\1\![set,zorder,1,0]\![move,--X=-%(SurfaceWidth),--Y=0,--base=0,--base-offset=base.base,--move-offset=base.base]\i[%(RamAnimation)]\_w[410]\![sound,play,bonsyou.wav]\0\i[%(EffectAnimation)]"
 	--
 	if GongEffect {
 		"\i[200]"
 	}
+}
+
+//撞く動き(surfaces.txt の surface10 の animation100 から)。着せ替え「撞木」に合わせる
+RamAnimation
+{
+	_i = ASEARCH(RamName,RamNames)
+	if _i < 0 {
+		_i = 0
+	}
+	100 + _i
+}
+
+//エフェクト。2000 はくじ引き。金属バットは2回に1回ホームラン
+EffectAnimation
+{
+	_fx = 2000
+	if RamName == '金属バット' {
+		if RAND(2) == 0 {
+			_fx = 2051
+		}
+	}
+	_fx
 }
 
 OnShellScaling
@@ -226,6 +251,8 @@ OnMouseDoubleClick
 	--
 	AYATEMPLATE.MenuItem('鐘を差し替える','OnMenu_Bell',100)
 	--
+	AYATEMPLATE.MenuItem('撞木を差し替える','OnMenu_Ram',100)
+	--
 	AYATEMPLATE.MenuItem('今まで撞かれた数','OnMenu_DispCount',100)
 	--
 	AYATEMPLATE.MenuItem('使用素材について','OnMenu_About',100)
@@ -267,7 +294,7 @@ OnMenu_EffectMode
 }
 
 //------------------------------------------------------------------------------
-//鐘の差し替え(着せ替え)
+//鐘と撞木の差し替え(着せ替え)
 //------------------------------------------------------------------------------
 OnMenu_Bell
 {
@@ -300,12 +327,92 @@ OnMenu_BellSelect
 	"\0\b[-1]\![bind,鐘,%(reference[0]),1]"
 }
 
+OnMenu_Ram
+{
+	"\0\_q\b[2]\![set,choicetimeout,0]何で撞きますか。\n(音は全部同じです)\n"
+	--
+	RamMenuItems
+	--
+	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',100)
+}
+
+//名前と並びは shell/master/descript.txt の kero.bindgroup*.name と合わせる
+RamNames : array
+{
+	('いつもの撞木','冷凍マグロ','海老天','フランスパン','金属バット','ピコピコハンマー','猫の手','大根')
+}
+
+RamMenuItems
+{
+	_items = ''
+	foreach RamNames; _name {
+		_items += "\n\![*]\q[%(_name),OnMenu_RamSelect,%(_name)]"
+	}
+	_items
+}
+
+OnMenu_RamSelect
+{
+	"\0\b[-1]\1\![bind,撞木,%(reference[0]),1]"
+}
+
+//今どの撞木かを覚える。起動時と、着せ替えを変えたときに来る
+OnNotifyDressupInfo : void
+{
+	foreach reference; _info {
+		_a = SPLIT(_info,CHR(1))
+		if ARRAYSIZE(_a) >= 5 {
+			if TOINT(_a[0]) == 1 && _a[1] == '撞木' && TOINT(_a[4]) == 1 {
+				RamName = _a[2]
+			}
+		}
+	}
+}
+
 OnDressupChanged
 {
+	if reference[3] == '撞木' && TOINT(reference[2]) == 1 {
+		_note = RamNote(reference[1])
+		if _note != '' {
+			"\0\_q\b[0]\f[bold,true]%(reference[1])\f[default]\n\n[half]%(_note)"
+		}
+	}
 	if reference[3] == '鐘' && TOINT(reference[2]) == 1 {
 		_note = BellNote(reference[1])
 		if _note != '' {
 			"\0\_q\b[0]\f[bold,true]%(reference[1])\f[default]\n\n[half]%(_note)"
+		}
+	}
+}
+
+RamNote
+{
+	case _argv[0] {
+		when 'いつもの撞木' {
+			"丸太です。\nいろいろ試したあとだと、安心感があります。"
+		}
+		when '冷凍マグロ' {
+			"頭からいきます。\n本人は納得していない顔をしています。"
+		}
+		when '海老天' {
+			"年越しそばから借りてきました。\n撞くたびに衣が減ります。"
+		}
+		when 'フランスパン' {
+			"焼いて三日目です。\n丸太より硬いかもしれません。"
+		}
+		when '金属バット' {
+			"ホームランが出やすくなります。\n鐘は球ではありません。"
+		}
+		when 'ピコピコハンマー' {
+			"ピコッとは鳴りません。\nごーん゛と鳴ります。"
+		}
+		when '猫の手' {
+			"年末で忙しいので借りてきました。\n返却期限は1月3日です。"
+		}
+		when '大根' {
+			"撞いたあとは、おでんになります。\n役者のほうではありません。"
 		}
 	}
 }

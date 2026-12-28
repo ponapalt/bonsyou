@@ -60,7 +60,7 @@
 | スコープ | キャラクター | 使えるサーフェス |
 |---|---|---|
 | `\0` | 梵鐘 | 0（透明。鐘の絵は、着せ替え「鐘」の 1100〜1108 を重ねる） |
-| `\1` | 撞木 | 10（通常）。1001〜1005（引く）と 1011〜1015（撞く）は、撞く動作（animation100）のコマ |
+| `\1` | 撞木 | 10（通常）。透明で、撞木の絵は、着せ替え「撞木」を重ねる |
 
 サーフェス番号と表情名は `shell/master/surfacetable.txt`、アニメーションは `shell/master/surfaces.txt`。
 
@@ -73,7 +73,7 @@ python devtools/svg/build.py
 ```
 
 - 要るもの: Python に fonttools、Pillow、playwright。Chrome。Windows 11 の Noto Sans JP / Noto Serif JP（`C:/Windows/Fonts`）。
-- `bell.py`（いつもの鐘と撞木）、`bells.py`（各地の鐘）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
+- `bell.py`（いつもの鐘）、`bells.py`（各地の鐘）、`rams.py`（撞木）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
 - 鐘は 200x300、撞木は 260x300 のまま変えない。辞書（`SurfaceWidth` など）と、撞木の先が鐘に当たる位置が、この大きさに合わせてある。
 - `surfacetable.txt` は手で書く。番号を足したら、`__disabled` の一覧にも足す。
 
@@ -86,6 +86,15 @@ python devtools/svg/build.py
 - 名前は `shell/master/descript.txt`、`yaya_all.txt` の `BellNames` と `BellNote`、`bells.py` の `BELLS` で合わせる。利用者の選んだ着せ替えとして SSP が覚えるので、あとから変えない。
 - 鐘の左の縁は、高さ 206 のあたりで x=17〜24 に揃える（撞木の先が当たるところ）。
 - 立ち絵が要る素材（`.ukagaka/preview/sakura.png` など）は、`surface0.png` ではなく `surface1100.png` から取る。
+
+### 撞木の着せ替え
+
+`surface10.png` も透明で、着せ替え「撞木」（`mustselect`、`kero.bindgroup40`〜`47`）を重ねる。いつもの撞木、冷凍マグロ、海老天、フランスパン、金属バット、ピコピコハンマー、猫の手、大根。メニューは「撞木を差し替える」（`OnMenu_Ram`）。
+
+- 絵は、縄（1000〜1015。11 コマを全種類で共用）と、撞くもの（1215、1235、…。1 種類 1 枚）に分かれていて、`element` で重ねたコマが 1200 + 20 × 種類。種類を足すときの絵は `rams.py` に 1 枚描けばよい。
+- 撞く動きは、種類ごとに `animation100`〜`107`。コマは `replace` で重ねる（透明なところも上書きするので、下の静止の絵が透けない）。
+- どの動きを再生するかは、辞書が決める（`RamAnimation`）。今の撞木は `OnNotifyDressupInfo` で覚える（`RamName`）。名前と**並び**を、`descript.txt`、`RamNames`、`RamNote`、`rams.py` の `RAMS` で合わせる。
+- 金属バットのときは、2 回に 1 回、ホームラン（`\i[2051]`）になる（`EffectAnimation`）。
 
 ### エフェクト
 

@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 import bell
 import bells
 import effects
+import rams
 from pen import path, render, svg
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,6 +58,8 @@ EXIT = {
     2141: ('scale', [(100, 70), (100, 38), (100, 12), (100, 3)]),       # 広告の枠がたたまれる
 }
 CANVAS = bell.SIZE
+SWING = list(rams.SWING)          # 撞木のコマ。先頭が静止
+BODY = 15                         # 撞くものの絵の番号（1200 + 20 * 種類 + BODY）
 FLAME = {1114: 1, 1124: 2}        # 道成寺（1104）の、炎の揺れのコマ
 
 
@@ -157,20 +160,53 @@ def dressup():
     return out + ['']
 
 
+def ram(k, s):
+    """撞木 k 種めの、縄のコマ s（1000〜1015）に当たるサーフェスの番号。"""
+    return 1200 + 20 * k + SWING.index(s)
+
+
+def ram_parts():
+    """縄の絵と、撞くものの絵を重ねたコマ。"""
+    x, y = rams.VIEW[:2]
+    return [(ram(k, s), [f'element0,overlay,surface{s}.png,0,0',
+                         f'element1,overlay,surface{1200 + 20 * k + BODY}.png,{x + dx},{y - rams.lift(dx)}'])
+            for k in range(len(rams.RAMS)) for s, dx in rams.SWING.items()]
+
+
+def ram_dressup():
+    """着せ替え「撞木」（animation40 から）と、それぞれの撞く動き（animation100 から。辞書が選んで再生する）。"""
+    seq = [(1001, 0), (1002, 30), (1003, 30), (1004, 30), (1005, 30), (1004, 200), (1003, 10), (1002, 10), (1001, 10),
+           (1000, 10), (1011, 10), (1012, 10), (1013, 10), (1014, 10), (1015, 10), (1014, 500), (1013, 50), (1012, 50),
+           (1011, 50), (1000, 50)]
+    out = []
+    for k in range(len(rams.RAMS)):
+        out += [f'animation{40 + k}.interval,bind', f'animation{40 + k}.pattern0,add,{ram(k, 1000)},0,0,0', '']
+    for k in range(len(rams.RAMS)):
+        # replace は透明なところも上書きするので、下に敷いた静止の絵が透けない
+        out.append(f'animation{100 + k}.interval,none')
+        out += [f'animation{100 + k}.pattern{m},replace,{ram(k, s)},{t},0,0' for m, (s, t) in enumerate(seq)]
+        out += [f'animation{100 + k}.pattern{len(seq)},replace,-1,10,0,0', '']
+    return out
+
+
 def surfaces():
     lots = '.'.join(str(i) for i, v in FX.items() for _ in range(v[3]))
     s0 = dressup() + ['animation2000.interval,none', f'animation2000.pattern0,start,[{lots}]', '']
     for i in FX:
         s0 += effect(i) + ['']
     s0 += ['animation200.interval,none'] + shake()
-    seq = [(1001, 0), (1002, 30), (1003, 30), (1004, 30), (1005, 30), (1004, 200), (1003, 10), (1002, 10), (1001, 10),
-           (10, 10), (1011, 10), (1012, 10), (1013, 10), (1014, 10), (1015, 10), (1014, 500), (1013, 50), (1012, 50),
-           (1011, 50), (10, 50)]
-    s10 = ['animation100.interval,none'] + [f'animation100.pattern{k},base,{s},{t},0,0' for k, (s, t) in enumerate(seq)]
     out = ['charset,UTF-8', '', '// devtools/svg/build.py が書き出す。手で直さない', '', 'descript', '{', 'version,1', '}', '']
-    for i, body in [(0, s0), (10, s10)] + [p for i in FX for p in parts(i)]:
+    for i, body in [(0, s0), (10, ram_dressup())] + ram_parts() + [p for i in FX for p in parts(i)]:
         out += [f'surface{i}', '{', *body, '}', '']
     return '\n'.join(out)
+
+
+def standing():
+    """いつもの撞木の静止した絵（プレビューなどの素材用）。"""
+    from PIL import Image
+    im = Image.open(SHELL / 'surface1000.png').convert('RGBA')
+    im.alpha_composite(Image.open(SHELL / f'surface{1200 + BODY}.png').convert('RGBA'), rams.VIEW[:2])
+    return im
 
 
 def thumbnail():
@@ -179,7 +215,7 @@ def thumbnail():
     w, h = 120, 113
     im = Image.open(OUT / 'night.png').convert('RGBA')
     b = Image.open(SHELL / 'surface1100.png').convert('RGBA')
-    g = Image.open(SHELL / 'surface0010.png').convert('RGBA')
+    g = standing()
     pic = Image.new('RGBA', (460, 300))
     pic.alpha_composite(b, (230, 0))
     pic.alpha_composite(g, (0, 0))
@@ -200,16 +236,18 @@ def night():
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     from PIL import Image
-    Image.new('RGBA', bell.SIZE).save(SHELL / 'surface0000.png', optimize=True)
+    for size, i in ((bell.SIZE, '0000'), (rams.SIZE, '0010')):
+        Image.new('RGBA', size).save(SHELL / f'surface{i}.png', optimize=True)
     jobs = [(f(), bell.SIZE, f'surface{i}') for i, (_, f) in bells.BELLS.items()]
     jobs += [(bells.dojoji(k), bell.SIZE, f'surface{i}') for i, k in FLAME.items()]
-    jobs += [(bell.shumoku(dx), bell.LOG_SIZE, f'surface{i:04}') for i, dx in bell.SWING.items()]
+    jobs += [(rams.ropes(dx), rams.SIZE, f'surface{i}') for i, dx in rams.SWING.items()]
+    jobs += [(rams.draw(k), rams.VIEW[2:], f'surface{1200 + 20 * k + BODY}') for k in range(len(rams.RAMS))]
     jobs += [(*effects.draw(i), f'surface{i}') for i in effects.EFFECTS]
     for s, _, name in jobs:
         (OUT / f'{name}.svg').write_text(s, encoding='utf-8', newline='\n')
     render([(s, size, SHELL / f'{name}.png') for s, size, name in jobs] + [(night(), (120, 113), OUT / 'night.png')])
     (SHELL / 'surfaces.txt').write_text(surfaces(), encoding='utf-8', newline='\n')
-    for name, i in (('sakura', '1100'), ('kero', '0010')):
-        shutil.copyfile(SHELL / f'surface{i}.png', ROOT / f'.ukagaka/preview/{name}.png')
+    shutil.copyfile(SHELL / 'surface1100.png', ROOT / '.ukagaka/preview/sakura.png')
+    standing().save(ROOT / '.ukagaka/preview/kero.png', optimize=True)
     thumbnail()
     (OUT / 'night.png').unlink()

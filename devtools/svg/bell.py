@@ -1,7 +1,7 @@
-"""いつもの梵鐘（1100。ほかの和鐘の素にもなる）と、撞木（surface10 と 1001〜1015）。"""
+"""いつもの梵鐘（1100）。ほかの和鐘の素にもなる。"""
 import math
 
-from pen import blur, brush, d, group, linear, n, path, poly, radial, spline, svg, text
+from pen import blur, d, group, linear, n, path, poly, radial, spline, svg, text
 
 # ---- 梵鐘 ----------------------------------------------------------------
 SIZE = (200, 300)
@@ -205,100 +205,3 @@ def bell(inscription=verse):
     out.insert(1, group([f'<circle cx="{n(at(a, v)[0] + math.copysign(1.6, a))}" cy="{n(at(a, v)[1])}" r="3.1" '
                          f'fill="#54806d" stroke="{INK}" stroke-width="1.6"/>' for a, v in side]))
     return defs, out
-
-
-# ---- 撞木 ----------------------------------------------------------------
-LOG_SIZE = (260, 300)
-TIE = (74, 194)           # 吊り縄が付くところ
-SWING = {10: 0, 1001: -6, 1002: -12, 1003: -17, 1004: -21, 1005: -23, 1011: 3, 1012: 6, 1013: 9, 1014: 12, 1015: 14}
-
-
-def rope(pts, w, cid):
-    """縒った縄。帯を描いて、その中に斜めの縒り目を並べる。"""
-    c = spline(pts, 12)
-    line = poly(c, False)
-    out = [path(line, stroke='#3a2614', w=w + 2.4), path(line, stroke='#d9bd86', w=w),
-           path(line, stroke='#f6e6bd', w=w * .3, opacity=.8, transform=f'translate({n(-w * .18)} 0)')]
-    acc, last = 0, c[0]
-    for p in c[1:]:
-        seg = math.dist(p, last)
-        k = max(1, int(seg / .5))
-        for i in range(k):
-            acc += seg / k
-            if acc >= 4:
-                acc -= 4
-                x, y = last[0] + (p[0] - last[0]) * i / k, last[1] + (p[1] - last[1]) * i / k
-                t = math.atan2(p[1] - last[1], p[0] - last[0])
-                u, v = math.cos(t), math.sin(t)
-                h = w * .46
-                out.append(path(f'M{n(x - v * h - u * 1.5)} {n(y + u * h - v * 1.5)}Q{n(x - v * h * .2 + u * 1.4)} '
-                                f'{n(y + u * h * .2 + v * 1.4)} {n(x + v * h + u * 1.5)} {n(y - u * h + v * 1.5)}',
-                                stroke='#7c5a2e', w=1, opacity=.9))
-        last = p
-    return out
-
-
-def shumoku(dx):
-    """撞木。dx は横へ振れた量。縄の上の端は動かず、丸太は水平のまま弧を描く。"""
-    length = 176
-    dy = -(length - math.sqrt(length * length - dx * dx))
-    x0, x1, y0, y1 = 28, 239, 189, 224
-    defs = [
-        linear('wood', 0, y0, 0, y1, [(0, '#c98f4e'), (.18, '#f3cf90'), (.42, '#dda762'), (.75, '#a9692f'),
-                                      (1, '#6d3d18')]),
-        linear('tip', x1 - 34, 0, x1, 0, [(0, '#4b2710', 0), (1, '#4b2710', .55)]),
-        linear('butt', x0, 0, x0 + 20, 0, [(0, '#4b2710', .5), (1, '#4b2710', 0)]),
-        linear('fade', 0, 8, 0, 40, [(0, '#000'), (1, '#fff')]),
-        '<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="260" height="300">'
-        '<rect width="260" height="300" fill="url(#fade)"/></mask>',
-        blur('b1', 1.2)]
-    log = (f'M{x0 + 5} {y0}H{x1 - 8}C{x1 - 1} {y0 + 1} {x1} {y0 + 10} {x1} {(y0 + y1) / 2}'
-           f'C{x1} {y1 - 10} {x1 - 1} {y1 - 1} {x1 - 8} {y1}H{x0 + 5}C{x0 - 1} {y1 - 4} {x0 - 1} {y0 + 4} {x0 + 5} {y0}Z')
-    defs.append(f'<clipPath id="c"><path d="{log}"/></clipPath>')
-    wood = [path(log, 'url(#wood)')]
-    # 木目と節
-    for i, y in enumerate((194, 199, 203.5, 208, 213, 217.5, 221)):
-        pts = []
-        for x in range(x0 - 4, x1 + 5, 8):
-            q = y + 1.1 * math.sin(x * .031 + i * 1.7) + .5 * math.sin(x * .083 + i)
-            for kx, ky in ((126, 208), (217, 201)):
-                e = math.exp(-((x - kx) / 13) ** 2)
-                q += e * (5.2 if y > ky else -5.2) * math.exp(-abs(y - ky) / 9)
-            pts.append((x, q))
-        wood.append(path(poly(spline(pts, 4), False), stroke='#7d4a1f', w=.9 if i % 2 else 1.3, opacity=.5))
-    for kx, ky in ((126, 208), (217, 201)):
-        wood += [f'<ellipse cx="{kx}" cy="{ky}" rx="6.5" ry="3.6" fill="#8a5222" stroke="#5a3010" stroke-width=".8"/>',
-                 f'<ellipse cx="{kx}" cy="{ky}" rx="3" ry="1.6" fill="#542c0e"/>']
-    wood += [path(f'M{x0} 195H{x1}', stroke='#fff3cf', w=2.6, opacity=.6, filter='url(#b1)'),
-             f'<rect x="{x0 - 2}" y="{y0}" width="24" height="{y1 - y0}" fill="url(#butt)"/>',
-             f'<rect x="{x1 - 34}" y="{y0}" width="36" height="{y1 - y0}" fill="url(#tip)"/>']
-    # 撞く側の先の、ささくれ
-    for y, w in ((193, 7), (197.5, 12), (202, 8), (206.5, 13), (211, 9), (215.5, 12), (220, 6)):
-        wood.append(path(f'M{x1 + 1} {y}h{-w}', stroke='#432109', w=1, opacity=.75))
-    body = [path(log, stroke='#2b1609', w=4), group(wood, clip_path='url(#c)')]
-    # 丸太に巻いた縄
-    wraps = []
-    for t in TIE:
-        for i in (-1.5, -.5, .5, 1.5):
-            x = t + i * 5.6
-            wraps += rope([(x - .6, y0 - 1.5), (x + 1.4, y0 + 9), (x + 1.6, y1 - 9), (x - .6, y1 + 1.5)], 4.6, '')
-        wraps += rope([(t - 7, y0 - 3), (t, y0 - 6), (t + 7, y0 - 3)], 5.4, '')
-    # 引き綱。先の房は、振れに遅れてついてくる
-    px = 134
-    lag = -dx * .75
-    pull = rope([(px, y1 + 1), (px + lag * .2, y1 + 18), (px + lag * .62, y1 + 36), (px + lag, y1 + 50)], 5, '')
-    ex, ey = px + lag, y1 + 50
-    tilt = -math.degrees(math.atan2(lag * .4, 14))
-    tassel = [path('M-4 3C-7 10 -7 16 -8 21L-5 19.5L-3 22L0 19.8L3 22L5 19.5L8 21C7 16 7 10 4 3Z', '#c8322b', '#3b0d0b', 1.5),
-              path('M-2.5 6L-4 17M0 6V17M2.5 6L4 17', stroke='#7d1614', w=.9),
-              path('M-4.5 -2H4.5V4H-4.5Z', '#e9bd52', '#3b2208', 1.3)]
-    loop = rope([(px - 2.8, y0 - 1), (px - 1.6, y0 + 10), (px - 1.4, y1 - 10), (px - 2.8, y1 + 1)], 4.6, '') + \
-        rope([(px + 2.8, y0 - 1), (px + 4, y0 + 10), (px + 4.2, y1 - 10), (px + 2.8, y1 + 1)], 4.6, '')
-    hang = []
-    for t in TIE:
-        hang += rope([(t + 2, 9), (t + 2 + (dx - 2) * .5, 9 + (y0 - 14 + dy) * .5), (t + dx, y0 - 5 + dy)], 6.4, '')
-    move = f'translate({n(dx)} {n(dy)})'
-    return svg(LOG_SIZE, defs, [
-        group(hang, mask='url(#m)'),
-        group(pull + [group(tassel, transform=f'translate({n(ex)} {n(ey)}) rotate({n(tilt)})')] + body + wraps + loop,
-              transform=move)])
