@@ -55,6 +55,14 @@
 - 旧配布先（`http://ms.shillest.net/ghost/bonsyou/`）から更新している利用者は、新しい `homeurl` を知らない。旧配布先には、新しい `homeurl` を運ぶだけの凍結版 `updates2.dau` / `updates.txt` を置く（`references/workflows/pages.md` の「homeurl を移す」）。
 - `delete.txt` は、旧構成のファイル（`ghost/master/system/*`、`yaya_config.txt`、`messagetxt/*`）を、更新で利用者の手元から消す。
 
+## 紹介ページ
+
+`site/index.html`（1 ページだけ）。`build-site.ps1` が Pages に載せる。nar と更新ファイルには入れない（`.narignore`）。
+
+- 図（`site/img/`）は `python devtools/svg/site.py` が、シェルと同じ SVG から作る。鐘や撞木の絵を変えたら作り直す。
+- 大晦日の深夜の、静かな中継の雰囲気。特定の番組の名前、ロゴ、曲は使わない。説明は最小限で、最後まで真面目な調子を崩さない（冗談を冗談と言わない）。
+- しれっと入れてある仕掛け: 時刻は午後十一時五十九分より先へ進まない。雪は終わりの手前で止まり、最後は空へ帰る。先頭の撞木は、目を離すと冷凍マグロに替わる。ページの中では説明しない。
+
 ## キャラクターとサーフェス
 
 | スコープ | キャラクター | 使えるサーフェス |

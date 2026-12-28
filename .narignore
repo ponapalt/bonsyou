@@ -52,3 +52,6 @@ yaya_variable.cfg
 
 # balloon images of sstp.ps1 -Balloon, left only when the script was stopped midway
 /ghost/master/devkit-balloon-*/
+
+# introduction page (build-site.ps1 puts it on GitHub Pages)
+/site/
