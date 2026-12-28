@@ -224,6 +224,8 @@ OnMouseDoubleClick
 		AYATEMPLATE.MenuItem('エフェクト(現在OFF)','OnMenu_EffectMode',100)
 	}
 	--
+	AYATEMPLATE.MenuItem('鐘を差し替える','OnMenu_Bell',100)
+	--
 	AYATEMPLATE.MenuItem('今まで撞かれた数','OnMenu_DispCount',100)
 	--
 	AYATEMPLATE.MenuItem('使用素材について','OnMenu_About',100)
@@ -261,6 +263,83 @@ OnMenu_EffectMode
 	}
 	else {
 		GongEffect = 1
+	}
+}
+
+//------------------------------------------------------------------------------
+//鐘の差し替え(着せ替え)
+//------------------------------------------------------------------------------
+OnMenu_Bell
+{
+	"\0\_q\b[2]\![set,choicetimeout,0]どの鐘にしますか。\n(音は全部同じです)\n"
+	--
+	BellMenuItems
+	--
+	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
+	--
+	AYATEMPLATE.MenuItem('閉じる','OnMenu_Close',100)
+}
+
+//名前は shell/master/descript.txt の sakura.bindgroup*.name と合わせる
+BellNames : array
+{
+	('いつもの鐘','方広寺','平等院','知恩院','道成寺','聖徳大王神鐘','自由の鐘','ツァーリ・コロコル','釣鐘まんじゅう')
+}
+
+BellMenuItems
+{
+	_items = ''
+	foreach BellNames; _name {
+		_items += "\n\![*]\q[%(_name),OnMenu_BellSelect,%(_name)]"
+	}
+	_items
+}
+
+OnMenu_BellSelect
+{
+	"\0\b[-1]\![bind,鐘,%(reference[0]),1]"
+}
+
+OnDressupChanged
+{
+	if reference[3] == '鐘' && TOINT(reference[2]) == 1 {
+		_note = BellNote(reference[1])
+		if _note != '' {
+			"\0\_q\b[0]\f[bold,true]%(reference[1])\f[default]\n\n[half]%(_note)"
+		}
+	}
+}
+
+BellNote
+{
+	case _argv[0] {
+		when 'いつもの鐘' {
+			"銘は涅槃経の無常偈です。\n乳(ぽちぽち)は一周で108個あります。"
+		}
+		when '方広寺' {
+			"「国家安康」「君臣豊楽」。\n鐘に字を彫るときは、よく読み返しましょう。\n大坂の陣になることがあります。"
+		}
+		when '平等院' {
+			"「姿の平等院」とうたわれた美しい鐘です。\nこれから丸太で撞きます。"
+		}
+		when '知恩院' {
+			"重さ約70トン。除夜の鐘は17人がかりで撞きます。\nここでは丸太1本でどうにかします。"
+		}
+		when '道成寺' {
+			"バーニング清姫(こわいすがた)が巻きついています。\n中に安珍がいるかもしれませんが、撞きます。"
+		}
+		when '聖徳大王神鐘' {
+			"771年、新羅の鐘です。別名エミレの鐘。\n上の筒は音筒で、煙突ではありません。"
+		}
+		when '自由の鐘' {
+			"ひびが入っています。\n撞かないでください。撞けますが。"
+		}
+		when 'ツァーリ・コロコル' {
+			"1737年の火事で割れ、一度も鳴ったことがない鐘です。\nここでは鳴ります。"
+		}
+		when '釣鐘まんじゅう' {
+			"鐘ではありません。\nひとくち食べたのは誰ですか。"
+		}
 	}
 }
 

@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 import bell
+import bells
 import effects
 from pen import path, render, svg
 
@@ -56,6 +57,7 @@ EXIT = {
     2141: ('scale', [(100, 70), (100, 38), (100, 12), (100, 3)]),       # 広告の枠がたたまれる
 }
 CANVAS = bell.SIZE
+FLAME = {1114: 1, 1124: 2}        # 道成寺（1104）の、炎の揺れのコマ
 
 
 def leaving(i):
@@ -144,9 +146,20 @@ def parts(i):
     return out + [(n, [e]) for n, _, _, e in leaving(i)]
 
 
+def dressup():
+    """着せ替え「鐘」（animation30 から）。名前は descript.txt に書く。surface0 は透明。"""
+    out = []
+    for k, i in enumerate(bells.BELLS):
+        out += [f'animation{30 + k}.interval,bind', f'animation{30 + k}.pattern0,add,{i},0,0,0', '']
+    # 道成寺の炎。descript.txt の addid で 34 と一緒に着く。34 が常に敷いてあるので、コマの切れ目でも鐘は消えない
+    out.append('animation134.interval,bind+always')
+    out += [f'animation134.pattern{m},overlay,{f},130,0,0' for m, f in enumerate((*FLAME, 1104))]
+    return out + ['']
+
+
 def surfaces():
     lots = '.'.join(str(i) for i, v in FX.items() for _ in range(v[3]))
-    s0 = ['animation2000.interval,none', f'animation2000.pattern0,start,[{lots}]', '']
+    s0 = dressup() + ['animation2000.interval,none', f'animation2000.pattern0,start,[{lots}]', '']
     for i in FX:
         s0 += effect(i) + ['']
     s0 += ['animation200.interval,none'] + shake()
@@ -165,7 +178,7 @@ def thumbnail():
     from PIL import Image
     w, h = 120, 113
     im = Image.open(OUT / 'night.png').convert('RGBA')
-    b = Image.open(SHELL / 'surface0000.png').convert('RGBA')
+    b = Image.open(SHELL / 'surface1100.png').convert('RGBA')
     g = Image.open(SHELL / 'surface0010.png').convert('RGBA')
     pic = Image.new('RGBA', (460, 300))
     pic.alpha_composite(b, (230, 0))
@@ -186,14 +199,17 @@ def night():
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    jobs = [(bell.bell(), bell.SIZE, 'surface0000')]
+    from PIL import Image
+    Image.new('RGBA', bell.SIZE).save(SHELL / 'surface0000.png', optimize=True)
+    jobs = [(f(), bell.SIZE, f'surface{i}') for i, (_, f) in bells.BELLS.items()]
+    jobs += [(bells.dojoji(k), bell.SIZE, f'surface{i}') for i, k in FLAME.items()]
     jobs += [(bell.shumoku(dx), bell.LOG_SIZE, f'surface{i:04}') for i, dx in bell.SWING.items()]
     jobs += [(*effects.draw(i), f'surface{i}') for i in effects.EFFECTS]
     for s, _, name in jobs:
         (OUT / f'{name}.svg').write_text(s, encoding='utf-8', newline='\n')
     render([(s, size, SHELL / f'{name}.png') for s, size, name in jobs] + [(night(), (120, 113), OUT / 'night.png')])
     (SHELL / 'surfaces.txt').write_text(surfaces(), encoding='utf-8', newline='\n')
-    for name, i in (('sakura', '0000'), ('kero', '0010')):
+    for name, i in (('sakura', '1100'), ('kero', '0010')):
         shutil.copyfile(SHELL / f'surface{i}.png', ROOT / f'.ukagaka/preview/{name}.png')
     thumbnail()
     (OUT / 'night.png').unlink()

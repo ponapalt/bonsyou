@@ -45,3 +45,18 @@ menu.separator.color.b,160
 menu.background.alignment,lefttop
 menu.foreground.alignment,lefttop
 menu.sidebar.alignment,top
+
+// 着せ替え。中身は surfaces.txt の animation30 から (devtools/svg/bells.py)
+sakura.bindgroup30.default,1
+sakura.bindgroup30.name,鐘,いつもの鐘
+sakura.bindgroup31.name,鐘,方広寺
+sakura.bindgroup32.name,鐘,平等院
+sakura.bindgroup33.name,鐘,知恩院
+sakura.bindgroup34.name,鐘,道成寺
+sakura.bindgroup35.name,鐘,聖徳大王神鐘
+sakura.bindgroup36.name,鐘,自由の鐘
+sakura.bindgroup37.name,鐘,ツァーリ・コロコル
+sakura.bindgroup38.name,鐘,釣鐘まんじゅう
+// 道成寺の炎の揺れ (animation134)
+sakura.bindgroup34.addid,134
+sakura.bindoption0.group,鐘,mustselect

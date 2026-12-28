@@ -1,4 +1,4 @@
-"""梵鐘（surface0）と撞木（surface10 と 1001〜1015）。"""
+"""いつもの梵鐘（1100。ほかの和鐘の素にもなる）と、撞木（surface10 と 1001〜1015）。"""
 import math
 
 from pen import blur, brush, d, group, linear, n, path, poly, radial, spline, svg, text
@@ -108,7 +108,20 @@ def karakusa(v, h, a=-88, b=88, step=11):
     return out
 
 
-def bell():
+def verse():
+    """涅槃経の無常偈を、右の行から彫る。"""
+    out, mid, r = [], sum(BAND) / 2, radius(158)
+    for col, line in enumerate(('諸行無常', '是生滅法', '生滅滅已', '寂滅為楽')):
+        for row, ch in enumerate(line):
+            x, y = 20.5 - col * 14 - 5, 139.5 + row * 10
+            g = text(ch, 'serif', 700, (x, y, 9.8, 8.4), warp=lambda px, py: at(mid + math.degrees(px / r), py))
+            out += [path(d([[(px + .5, py + .7) for px, py in c] for c in g]), '#d3ecd2', opacity=.55),
+                    path(d(g), '#0b1f1b', opacity=.88)]
+    return out
+
+
+def bell(inscription=verse):
+    """和鐘。(defs, 絵の部品) を返す。inscription は、池の間などに彫るものを返す関数。"""
     left = [(CX - radius(v), v) for v in range(56, 282)]
     right = [(2 * CX - x, y) for x, y in left[::-1]]
     top = spline([at(-90, 56), (55, 46), (76, 41.5), (101, 40), (126, 41.5), (147, 46), at(90, 56)])
@@ -163,14 +176,7 @@ def bell():
         for o in (-5, 5):
             for v0, v1 in ((83, 186), (209, 244)):
                 b += ridge([at(c + o, v0 + (v1 - v0) * i / 20) for i in range(21)], .7)
-    # 銘文。涅槃経の無常偈を、右の行から彫る
-    mid, r = (lo + hi) / 2, radius(158)
-    for col, line in enumerate(('諸行無常', '是生滅法', '生滅滅已', '寂滅為楽')):
-        for row, ch in enumerate(line):
-            x, y = 20.5 - col * 14 - 5, 139.5 + row * 10
-            g = text(ch, 'serif', 700, (x, y, 9.8, 8.4), warp=lambda px, py: at(mid + math.degrees(px / r), py))
-            b += [path(d([[(px + .5, py + .7) for px, py in c] for c in g]), '#d3ecd2', opacity=.55),
-                  path(d(g), '#0b1f1b', opacity=.88)]
+    b += inscription()
     # 陰影。左から当たる光と、右の縁の照り返し
     b += [path(poly([at(-30, v) for v in range(80, 268, 4)] + [at(-20, v) for v in range(266, 78, -4)]), '#effff0',
                opacity=.34, filter='url(#b5)'),
@@ -178,6 +184,7 @@ def bell():
           path(poly([at(84, v) for v in range(70, 276, 4)], False), stroke='#a7dccb', w=3, opacity=.5,
                filter='url(#b2)')]
     # 乳（ち）。四つの区画に 25 ずつ、縦帯に 2 ずつで、一周 108
+    mid = (lo + hi) / 2
     nubs = [(a, v) for m in (mid - 90, mid, mid + 90) for a in (m + 14.2 * i for i in range(-2, 3))
             for v in (89.5, 97.7, 106, 114.3, 122.5)] + [(c, v) for c in BAND for v in (95, 116)]
     for a, v in sorted(nubs, key=lambda q: -abs(q[0])):
@@ -197,7 +204,7 @@ def bell():
     side = [(a, v) for a, v in nubs if 72 < abs(a) < 97]
     out.insert(1, group([f'<circle cx="{n(at(a, v)[0] + math.copysign(1.6, a))}" cy="{n(at(a, v)[1])}" r="3.1" '
                          f'fill="#54806d" stroke="{INK}" stroke-width="1.6"/>' for a, v in side]))
-    return svg(SIZE, defs, out)
+    return defs, out
 
 
 # ---- 撞木 ----------------------------------------------------------------

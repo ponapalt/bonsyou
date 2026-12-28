@@ -59,7 +59,7 @@
 
 | スコープ | キャラクター | 使えるサーフェス |
 |---|---|---|
-| `\0` | 梵鐘 | 0 |
+| `\0` | 梵鐘 | 0（透明。鐘の絵は、着せ替え「鐘」の 1100〜1108 を重ねる） |
 | `\1` | 撞木 | 10（通常）。1001〜1005（引く）と 1011〜1015（撞く）は、撞く動作（animation100）のコマ |
 
 サーフェス番号と表情名は `shell/master/surfacetable.txt`、アニメーションは `shell/master/surfaces.txt`。
@@ -73,9 +73,19 @@ python devtools/svg/build.py
 ```
 
 - 要るもの: Python に fonttools、Pillow、playwright。Chrome。Windows 11 の Noto Sans JP / Noto Serif JP（`C:/Windows/Fonts`）。
-- `bell.py`（鐘と撞木）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
+- `bell.py`（いつもの鐘と撞木）、`bells.py`（各地の鐘）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
 - 鐘は 200x300、撞木は 260x300 のまま変えない。辞書（`SurfaceWidth` など）と、撞木の先が鐘に当たる位置が、この大きさに合わせてある。
 - `surfacetable.txt` は手で書く。番号を足したら、`__disabled` の一覧にも足す。
+
+### 鐘の着せ替え
+
+`surface0.png` は透明で、着せ替え「鐘」（`mustselect`。必ずどれか一つ）のパーツを重ねる。スクリプトは `\![bind,鐘,道成寺,1]`。メニューの「鐘を差し替える」（`OnMenu_Bell`）からも、SSP の着せ替えメニューからも選べ、切り替えると `OnDressupChanged` が一言説明を出す（`BellNote`）。
+
+いつもの鐘、方広寺、平等院、知恩院、道成寺、聖徳大王神鐘、自由の鐘、ツァーリ・コロコル、釣鐘まんじゅう（`animation30`〜`38`、画像 1100〜1108）。道成寺だけは炎が揺れる（`animation134`。`addid` で一緒に着く。`bind+always` は最初のコマが出るまで何も描かないので、鐘そのものは普通の `bind` で敷いておく）。
+
+- 名前は `shell/master/descript.txt`、`yaya_all.txt` の `BellNames` と `BellNote`、`bells.py` の `BELLS` で合わせる。利用者の選んだ着せ替えとして SSP が覚えるので、あとから変えない。
+- 鐘の左の縁は、高さ 206 のあたりで x=17〜24 に揃える（撞木の先が当たるところ）。
+- 立ち絵が要る素材（`.ukagaka/preview/sakura.png` など）は、`surface0.png` ではなく `surface1100.png` から取る。
 
 ### エフェクト
 
