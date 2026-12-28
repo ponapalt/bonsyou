@@ -19,6 +19,7 @@
 
 - 辞書、シェル: NYSL / パブリックドメイン（`readme.md`）
 - シェル `shell/master/` の絵は、Claude が書いた Python（`devtools/svg/`）が座標から描く SVG（メニューの画像は除く）。鐘は、以前のシェルの元だった三井寺の弁慶の引き摺り鐘の写真（パブリックドメイン）をお手本にした。文字は Noto Sans JP / Noto Serif JP（SIL OFL）の輪郭を変形したもの
+- 鐘の音 `ghost/master/bonsyou.wav`: CC BY 2.1 JP（Jnn 様の滋賀県姨綺耶山長命寺の梵鐘を加工したもの）。NYSL / パブリックドメインではない。クレジットは `readme.md`、`OnMenu_About`、`site/index.html` の 3 か所にあり、消さない
 - システム辞書（yaya-dic）: Public Domain（Unlicense）
 - `yaya.dll`: 同梱の YAYA のライセンスに従う
 
