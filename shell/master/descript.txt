@@ -13,11 +13,12 @@ kero.balloon.alignment,none
 sakura.seriko.alignmenttodesktop,free
 kero.seriko.alignmenttodesktop,free
 
-sakura.balloon.offsetx,50
-sakura.balloon.offsety,-130
+// 位置は専用バルーン（balloon/bonsyou）の windowposition に任せる
+sakura.balloon.offsetx,0
+sakura.balloon.offsety,0
 
-kero.balloon.offsetx,10
-kero.balloon.offsety,55
+kero.balloon.offsetx,0
+kero.balloon.offsety,0
 
 seriko.use_self_alpha,1
 seriko.paint_transparent_region_black.0

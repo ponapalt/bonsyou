@@ -1,0 +1,153 @@
+charset,UTF-8
+type,balloon
+name,梵鐘
+
+craftman,SSP BUGTRAQ
+craftmanw,SSP BUGTRAQ
+craftmanurl,https://github.com/ponapalt/bonsyou
+
+// ゴースト「梵鐘/MMOBPG」の専用バルーン（SSP 2.9.54 以降）。ゴーストと一緒に更新されるので homeurl は書かない
+// 画像は devtools/svg/balloon.py が作る
+
+use_self_alpha,1
+use_input_alpha,1
+
+//--- 表示位置 ---
+// しっぽが真下を向いているので、鐘と撞木の真上に出す
+windowposition.x,center
+windowposition.y,0
+windowposition.limit,1
+
+//--- 文字の表示範囲 ---
+// 画像は 0 番が 200x215、2 番が 200x470。本体は高さ 206 と 461 で、しっぽが下端中央に 9px 出る
+// 全角 13 文字 x 10 行（2 番は 27 行）。下の余白（本体の下端から 24px）に、矢印、カウンタ、通信中の表示を置く
+origin.x,12
+origin.y,13
+
+validrect.left,12
+validrect.top,13
+validrect.right,-9
+validrect.bottom,-33
+
+// SSP は、この位置より左で始まる字までを同じ行に置く。1 文字ぶん手前にして、枠に掛からないようにする
+wordwrappoint.x,-25
+
+//--- 書体 ---
+font.name,BIZ UDゴシック,BIZ UDGothic,メイリオ,Meiryo,ＭＳ ゴシック
+font.height,13
+font.shadowstyle,offset
+
+anchor.style,underline
+anchor.font.shadowstyle,offset
+anchor.notselect.style,underline
+anchor.notselect.font.shadowstyle,offset
+anchor.visited.style,underline
+anchor.visited.font.shadowstyle,offset
+
+cursor.style,square
+cursor.blendmethod,none
+cursor.font.shadowstyle,offset
+cursor.notselect.style,none
+cursor.notselect.font.shadowstyle,offset
+
+//--- 本文 ---
+font.color.r,27
+font.color.g,47
+font.color.b,42
+
+font.shadowcolor.r,227
+font.shadowcolor.g,236
+font.shadowcolor.b,224
+
+//--- リンク（アンカー） ---
+anchor.font.color.r,143
+anchor.font.color.g,63
+anchor.font.color.b,18
+anchor.pen.color.r,143
+anchor.pen.color.g,63
+anchor.pen.color.b,18
+anchor.font.shadowcolor.r,227
+anchor.font.shadowcolor.g,236
+anchor.font.shadowcolor.b,224
+
+anchor.notselect.font.color.r,143
+anchor.notselect.font.color.g,63
+anchor.notselect.font.color.b,18
+anchor.notselect.pen.color.r,217
+anchor.notselect.pen.color.g,185
+anchor.notselect.pen.color.b,156
+anchor.notselect.font.shadowcolor.r,227
+anchor.notselect.font.shadowcolor.g,236
+anchor.notselect.font.shadowcolor.b,224
+
+anchor.visited.font.color.r,93
+anchor.visited.font.color.g,90
+anchor.visited.font.color.b,72
+anchor.visited.pen.color.r,195
+anchor.visited.pen.color.g,198
+anchor.visited.pen.color.b,180
+anchor.visited.font.shadowcolor.r,227
+anchor.visited.font.shadowcolor.g,236
+anchor.visited.font.shadowcolor.b,224
+
+//--- 選択肢（カーソル） ---
+cursor.brush.color.r,198
+cursor.brush.color.g,220
+cursor.brush.color.b,202
+cursor.pen.color.r,47
+cursor.pen.color.g,106
+cursor.pen.color.b,91
+cursor.font.color.r,27
+cursor.font.color.g,47
+cursor.font.color.b,42
+cursor.font.shadowcolor.r,243
+cursor.font.shadowcolor.g,248
+cursor.font.shadowcolor.b,240
+
+cursor.notselect.font.color.r,143
+cursor.notselect.font.color.g,63
+cursor.notselect.font.color.b,18
+cursor.notselect.font.shadowcolor.r,227
+cursor.notselect.font.shadowcolor.g,236
+cursor.notselect.font.shadowcolor.b,224
+
+//--- カウンタと SSTP の表示 ---
+number.font.color.r,92
+number.font.color.g,119
+number.font.color.b,108
+sstpmessage.font.color.r,92
+sstpmessage.font.color.g,119
+sstpmessage.font.color.b,108
+
+//--- 下の余白に並べるもの ---
+arrow0.x,-34
+arrow0.y,-29
+arrow1.x,-22
+arrow1.y,-29
+
+number.font.height,10
+number.xr,-40
+number.y,-30
+
+onlinemarker.x,12
+onlinemarker.y,-32
+onlinemarker.interval,400
+
+sstpmarker.x,12
+sstpmarker.y,-30
+sstpmessage.x,25
+sstpmessage.y,-30
+sstpmessage.xr,-62
+sstpmessage.font.height,10
+
+//--- 入力ボックス ---
+communicatebox.x,10
+communicatebox.y,19
+communicatebox.width,260
+communicatebox.height,22
+communicatebox.font.color.r,27
+communicatebox.font.color.g,47
+communicatebox.font.color.b,42
+communicatebox.background.color.r,247
+communicatebox.background.color.g,250
+communicatebox.background.color.b,243

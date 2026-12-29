@@ -1,0 +1,5 @@
+// 複数行の入力ボックス。descript.txt の communicatebox の位置と大きさは引き継がれない
+communicatebox.x,10
+communicatebox.y,19
+communicatebox.width,260
+communicatebox.height,172

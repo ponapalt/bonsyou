@@ -1,0 +1,71 @@
+// 撞木（\1）のバルーンだけの上書き。色だけを変え、ほかは descript.txt から引き継ぐ
+// balloonk2s.txt は、devtools/svg/balloon.py が作るこのファイルの写し
+
+//--- 本文 ---
+font.color.r,58
+font.color.g,36
+font.color.b,18
+
+font.shadowcolor.r,243
+font.shadowcolor.g,231
+font.shadowcolor.b,205
+
+//--- リンク（アンカー） ---
+anchor.font.color.r,31
+anchor.font.color.g,95
+anchor.font.color.b,80
+anchor.pen.color.r,31
+anchor.pen.color.g,95
+anchor.pen.color.b,80
+anchor.font.shadowcolor.r,243
+anchor.font.shadowcolor.g,231
+anchor.font.shadowcolor.b,205
+
+anchor.notselect.font.color.r,31
+anchor.notselect.font.color.g,95
+anchor.notselect.font.color.b,80
+anchor.notselect.pen.color.r,169
+anchor.notselect.pen.color.g,192
+anchor.notselect.pen.color.b,172
+anchor.notselect.font.shadowcolor.r,243
+anchor.notselect.font.shadowcolor.g,231
+anchor.notselect.font.shadowcolor.b,205
+
+anchor.visited.font.color.r,102
+anchor.visited.font.color.g,89
+anchor.visited.font.color.b,74
+anchor.visited.pen.color.r,205
+anchor.visited.pen.color.g,189
+anchor.visited.pen.color.b,159
+anchor.visited.font.shadowcolor.r,243
+anchor.visited.font.shadowcolor.g,231
+anchor.visited.font.shadowcolor.b,205
+
+//--- 選択肢（カーソル） ---
+cursor.brush.color.r,232
+cursor.brush.color.g,205
+cursor.brush.color.b,154
+cursor.pen.color.r,107
+cursor.pen.color.g,63
+cursor.pen.color.b,29
+cursor.font.color.r,58
+cursor.font.color.g,36
+cursor.font.color.b,18
+cursor.font.shadowcolor.r,253
+cursor.font.shadowcolor.g,247
+cursor.font.shadowcolor.b,234
+
+cursor.notselect.font.color.r,31
+cursor.notselect.font.color.g,95
+cursor.notselect.font.color.b,80
+cursor.notselect.font.shadowcolor.r,243
+cursor.notselect.font.shadowcolor.g,231
+cursor.notselect.font.shadowcolor.b,205
+
+//--- カウンタと SSTP の表示 ---
+number.font.color.r,134
+number.font.color.g,104
+number.font.color.b,74
+sstpmessage.font.color.r,134
+sstpmessage.font.color.g,104
+sstpmessage.font.color.b,74

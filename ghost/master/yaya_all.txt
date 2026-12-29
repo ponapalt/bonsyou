@@ -232,7 +232,7 @@ OnMouseDoubleClick
 		"\n×連続では鳴らせません"
 	}
 	else {
-		AYATEMPLATE.MenuItem('鳴らしてみる(マウスジェスチャ推奨)','OnMenu_Gong',100)
+		AYATEMPLATE.MenuItem('鳴らす(ジェスチャ推奨)','OnMenu_Gong',100)
 	}
 	--
 	if GongAuto {
@@ -298,7 +298,7 @@ OnMenu_EffectMode
 //------------------------------------------------------------------------------
 OnMenu_Bell
 {
-	"\0\_q\b[2]\![set,choicetimeout,0]どの鐘にしますか。\n(音は全部同じです)\n"
+	"\0\_q\b[2,--fallback=0]\![set,choicetimeout,0]どの鐘にしますか。\n(音は全部同じです)\n"
 	--
 	BellMenuItems
 	--
@@ -329,7 +329,7 @@ OnMenu_BellSelect
 
 OnMenu_Ram
 {
-	"\0\_q\b[2]\![set,choicetimeout,0]何で撞きますか。\n(音は全部同じです)\n"
+	"\0\_q\b[2,--fallback=0]\![set,choicetimeout,0]何で撞きますか。\n(音は全部同じです)\n"
 	--
 	RamMenuItems
 	--
@@ -455,7 +455,7 @@ BellNote
 //------------------------------------------------------------------------------
 OnMenu_Description
 {
-	"\0\_q\b[2]\![set,choicetimeout,0]梵鐘の上で、マウス\f[bold,true]右ボタン\f[bold,false]を押して、\f[bold,true]押したまま右-左、あるいは左-右\f[bold,false]とマウスを動かしたのち、\f[bold,true]ボタンを離す\f[bold,false]と、鐘を撞くことができます。ジェスチャ中はウインドウの外に出てもかまいません。\n\n[half]または、\f[bold,true]鐘木と鐘をドラッグして重ね合わせる\f[bold,false]ことでも、鐘を撞くことができます。\n\n[half]メニューからもできますが、\f[bold,true]上記いずれかによる操作を推奨\f[bold,false]します。\n\n[half]鐘を撞くと、ネット上の煩悩が消えてゆき、今までこの鐘で消えたネット上の煩悩の数がすべて集計され表示されます。\n(MMOBPG = Minimal Multiplayer Online Bonsyou Playing Ghost)\n\n[half]自動モードにすると、1時間に約108回ペース（多少ばらつきます）で撞き続けます。\n\n[half]鐘を撞かずに現在の消えた煩悩の数を知りたい場合は、メニューから表示できます。"
+	"\0\_q\b[2,--fallback=0]\![set,autoscroll,disable]\![set,choicetimeout,0]梵鐘の上で、マウス\f[bold,true]右ボタン\f[bold,false]を押して、\f[bold,true]押したまま右-左、あるいは左-右\f[bold,false]とマウスを動かして\f[bold,true]ボタンを離す\f[bold,false]と、鐘を撞けます。途中でウインドウの外に出てもかまいません。\n\n[half]または、\f[bold,true]撞木と鐘をドラッグして重ね合わせる\f[bold,false]ことでも撞けます。\n\n[half]メニューからも撞けますが、\f[bold,true]上のどちらかがおすすめ\f[bold,false]です。\n\n[half]鐘を撞くと、ネット上の煩悩が消えてゆき、今までに消えた数の合計が表示されます。\n(MMOBPG = Minimal Multiplayer Online Bonsyou Playing Ghost)\n\n[half]自動モードにすると、1時間に約108回ペース（多少ばらつきます）で撞き続けます。\n\n[half]消えた煩悩の数は、撞かなくてもメニューから見られます。"
 	--
 	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
 	--
@@ -491,7 +491,7 @@ OnCountCompleteMenu
 //------------------------------------------------------------------------------
 OnMenu_About
 {
-	"\_q\0\b[2]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページにある素材のお世話になっています。\n\n[half]シェル画像は、\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)をお手本にして、AI(Claude)が書いたPythonが座標から描いたSVGです。\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。\n\n[half]その他素材はだいたい生成AIで適当にどうにかしています。"
+	"\_q\0\b[2,--fallback=0]\![set,autoscroll,disable]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページにある素材のお世話になっています。\n\n[half]シェル画像は、\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)をお手本にして、AI(Claude)が書いたPythonが座標から描いたSVGです。\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。"
 	--
 	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
 	--

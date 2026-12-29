@@ -124,6 +124,15 @@ python devtools/svg/build.py
 
 カード、ホームラン、退散、煩悩.exe、実績、MISS、初日の出、広告は、薄れずに、動くか縮むかして退場する（`build.py` の `EXIT`。コマは 3021 以降）。**鐘の画像（200x300）の外に出るところは、`--clipping` で切る。** 座標も負にしない（SSP がサーフェスの余白を足してしまう）。
 
+## バルーン
+
+`balloon/bonsyou/`（名前は「梵鐘」）は、このゴーストだけが使える専用バルーン（SSP 2.9.54 以降。[仕様](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）。ゴーストの nar とネットワーク更新にそのまま入るので、`install.txt` の項目も、バルーンの `homeurl` も要らない。標準のバルーンの指定がないので、自動でこれが標準になる。古い SSP では使われないだけで、共有のバルーンで動く。
+
+- 画像は `python devtools/svg/balloon.py` が作る。`descript.txt`、`balloonk0s.txt`（`\1` の色）、`balloonc5s.txt` は手で書く（`balloonk2s.txt` は `balloonk0s.txt` の写しで、`balloon.py` が作る）。
+- `\0`（青銅の枠と乳、撞座の透かし）も `\1`（縄の枠、木口の透かし）も、0 番が 200x215、2 番が 200x470。幅は鐘と同じで、本体の高さが 206 と 461、しっぽが下に 9。頭の真上に出す（`windowposition.x,center`）ので、シェルの `descript.txt` の `balloon.offsetx` / `offsety` は 0 のままにする。
+- 入るのは全角 13 文字 x 10 行（2 番は 27 行）。選択肢は折り返さないので、印を除いて全角 12 文字までにする。
+- 一覧や長い説明は、縦長の 2 番に出す。辞書では `\b[2,--fallback=0]` と書く（2 番のないバルーンでもエラーにならない）。27 行を超える説明文は `\![set,autoscroll,disable]` を付けて、頭から読めるようにする。
+
 ## トークの書き方
 
 固定のトークはなく、撞く動作（`\![sound,play,bonsyou.wav]` と撞木の移動）と、メニューの説明文だけで構成されている。
