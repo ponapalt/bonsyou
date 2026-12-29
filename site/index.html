@@ -3,27 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>梵鐘/MMOBPG</title>
+<title>梵鐘2.0/MMOBPG</title>
 <meta name="description" content="デスクトップに、鐘を置きます。伺か（SSP）用のゴースト。">
 <link rel="canonical" href="https://ponadocs.shillest.net/bonsyou/">
 <meta name="theme-color" content="#0b101c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="梵鐘/MMOBPG">
+<meta property="og:title" content="梵鐘2.0/MMOBPG">
 <meta property="og:description" content="デスクトップに、鐘を置きます。">
 <meta property="og:url" content="https://ponadocs.shillest.net/bonsyou/">
 <meta property="og:image" content="https://ponadocs.shillest.net/bonsyou/img/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="雪の夜の鐘楼に下がる、梵鐘と撞木。">
+<meta property="og:image:alt" content="雪の夜の鐘楼に下がる、梵鐘と撞木。右に、筆の字で「つく鐘 なる鐘」。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<script>
+// 描く前に決めておく。年を越したことがなければ、大晦日のまま
+{ let t; try { t = localStorage.getItem('bonsyou-theme'); } catch {}
+  document.documentElement.dataset.theme = t === 'light' ? t : 'dark'; }
+</script>
 <style>
-/* 大晦日の深夜。雪と闇と、鐘楼の灯りだけ。時刻は 23 時 59 分より先へ進まない */
-:root { --night: #0b101c; --deep: #060910; --snow: #e6ecf5; --dim: #9fadc2; --lamp: #e9b872; color-scheme: dark; }
+/* 大晦日の深夜。雪と闇と、鐘楼の灯りだけ */
+:root { --night: #0b101c; --deep: #060910; --snow: #e6ecf5; --dim: #9fadc2; --lamp: #e9b872; --sky: linear-gradient(var(--night), #131b2d 45%, var(--deep)); --belfry: url(img/belfry.svg); --daiji: url(img/daiji.svg); color-scheme: dark; }
+/* 年が明けたあと。提灯と焚き火の灯りが、雪に返る */
+[data-theme=light] {
+  --snow: #33211a; --dim: #70503f; --lamp: #b3261e; color-scheme: light;
+  --sky: linear-gradient(#f5f3f2, #fdeccd 55%, #f9dcb0); --belfry: url(img/belfry_new.svg); --daiji: url(img/daiji_new.svg);
+}
 * { box-sizing: border-box; margin: 0; }
 body {
-  background: linear-gradient(var(--night), #131b2d 45%, var(--deep)) fixed; color: var(--snow);
+  background: var(--sky) fixed; color: var(--snow);
   font: 400 1.0625rem/2.1 "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
   letter-spacing: .06em; word-break: auto-phrase; text-wrap: pretty;
 }
@@ -32,11 +42,21 @@ section {
   min-height: 100vh; min-height: 100svh; padding: 9vh clamp(1.25rem, 6vw, 6rem); display: grid; gap: 1.5rem clamp(2rem, 5vw, 5rem);
   grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr); align-items: center; position: relative;
 }
-figure { aspect-ratio: 640 / 460; background: url(img/belfry.svg) center / contain no-repeat; position: relative; max-height: 78vh; justify-self: center; width: 100%; max-width: calc(78vh * 640 / 460); }
+figure { aspect-ratio: 640 / 460; background: var(--belfry) center / contain no-repeat; position: relative; max-height: 78vh; justify-self: center; width: 100%; max-width: calc(78vh * 640 / 460); }
 figure img { position: absolute; left: 14.06%; top: 22.6%; width: 71.88%; height: auto; filter: brightness(.86) saturate(.9); }
+[data-theme=light] figure img { filter: none; }
+.new { color: var(--lamp); }
+:root:not([data-theme=light]) .new { display: none; }
 .words { position: relative; z-index: 3; }
-time { display: block; font-size: .875rem; color: var(--dim); letter-spacing: .2em; margin-bottom: 1.25rem; }
-h1 { font-size: clamp(3rem, 7vw, 5.25rem); font-weight: 400; line-height: 1.2; letter-spacing: .3em; margin-bottom: 1.5rem; }
+.open { grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr) auto; column-gap: clamp(1.5rem, 3.5vw, 4rem); }
+.daiji { height: min(62vh, 31vw); aspect-ratio: 282 / 440; background: var(--daiji) center / contain no-repeat; }
+h1 { font-size: clamp(3rem, 7vw, 5.25rem); font-weight: 400; line-height: 1.2; letter-spacing: .3em; margin-bottom: 1.5rem; white-space: nowrap; }
+h1 span { font-size: .5em; letter-spacing: .08em; }
+#year {
+  position: absolute; top: 1rem; right: clamp(1.25rem, 6vw, 6rem); z-index: 4; padding: .5em 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .875rem; letter-spacing: .1em; color: var(--dim); text-decoration: underline; text-underline-offset: .35em;
+}
+#year:hover { color: var(--lamp); }
 p + p, ul + p { margin-top: 1.1em; }
 ul { list-style: none; padding: 0; }
 .small, dl, footer { font-size: .875rem; line-height: 1.95; color: var(--dim); letter-spacing: .05em; }
@@ -45,36 +65,42 @@ dt { color: var(--snow); }
 dd + dt { margin-top: .6em; }
 a { color: var(--snow); text-decoration-color: var(--dim); text-underline-offset: .35em; }
 a:hover { color: var(--lamp); text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
+a:focus-visible, #year:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
 .get { display: inline-block; margin: 1.75rem 0; padding: .7em 2em; border: 1px solid var(--dim); text-decoration: none; }
 .get:hover { border-color: var(--lamp); }
 .hurry { margin-top: 2.5rem; }
 .last { grid-template-columns: minmax(0, 34rem); justify-content: center; }
 footer { margin-top: 5rem; }
+.credit { margin-top: 6rem; text-align: center; color: var(--snow); font: 500 1rem/1 "Yu Gothic", YuGothic, "Hiragino Sans", "Noto Sans JP", sans-serif; letter-spacing: .3em; text-indent: .3em; }
+.credit svg { display: block; width: 8.5rem; margin: 1rem auto 0; }
 @media (max-width: 52rem) {
   section { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .open { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+  .open figure { grid-column: 1 / -1; }
+  .daiji { height: clamp(9.5rem, 46vw, 16rem); align-self: start; }
 }
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<button id="year" type="button" hidden></button>
 <main>
 
-<section>
+<section class="open">
   <figure><img id="first" src="img/wait.webp" width="1380" height="900" alt="雪の夜の鐘楼に下がる、梵鐘と撞木。"></figure>
   <div class="words">
-    <time>午後十一時四十五分</time>
-    <h1>梵鐘</h1>
+    <h1>梵鐘<span>2.0</span></h1>
+    <p class="new">明けまして、おめでとうございます。</p>
     <p>デスクトップに、鐘を置きます。</p>
     <p>鐘は、撞くことができます。</p>
     <p class="small hurry">お待ちになれない方は、<a href="https://github.com/ponapalt/bonsyou/releases/latest/download/bonsyou.nar">こちらでお受け取りください（bonsyou.nar）</a>。</p>
   </div>
+  <div class="daiji" role="img" aria-label="つく鐘 なる鐘"></div>
 </section>
 
 <section>
   <figure><img src="img/strike.webp" width="1380" height="900" loading="lazy" alt="撞木が鐘に当たり、「ごーん゛」と大きな字が浮かんでいる。"></figure>
   <div class="words">
-    <time>午後十一時五十二分</time>
     <ul>
       <li>撞木を、鐘に重ねる。</li>
       <li>鐘の上で右ボタンを押したまま、左右に振って、離す。</li>
@@ -88,7 +114,6 @@ footer { margin-top: 5rem; }
 <section>
   <figure><img src="img/swap.webp" width="1380" height="900" loading="lazy" alt="燃える大蛇が巻きついた鐘を、縄で吊られた冷凍マグロが撞こうとしている。"></figure>
   <div class="words">
-    <time>午後十一時五十八分</time>
     <p>鐘と撞木は、差し替えられます。</p>
     <p>音は、同じです。</p>
     <dl>
@@ -101,7 +126,6 @@ footer { margin-top: 5rem; }
 <section data-snow="still">
   <figure><img src="img/load.webp" width="1380" height="900" loading="lazy" alt="鐘の前に「来年を読み込んでいます… 99%」と表示されている。"></figure>
   <div class="words">
-    <time>午後十一時五十九分</time>
     <p>撞かれた数は、全員ぶんをひとつに集計しています。</p>
     <p>減らす方法は、ありません。</p>
     <p>自動モードでは、一時間におよそ百八回、撞きます。<br>止めるまで、撞きます。</p>
@@ -110,16 +134,18 @@ footer { margin-top: 5rem; }
 
 <section class="last" data-snow="up">
   <div class="words">
-    <time>午後十一時五十九分</time>
     <p>お持ち帰りいただけます。</p>
     <a class="get" href="https://github.com/ponapalt/bonsyou/releases/latest/download/bonsyou.nar">鐘を受け取る（bonsyou.nar）</a>
     <p class="small">伺かの本体 <a href="https://ssp.shillest.net/">SSP</a>（2.8.73 以降）が要ります。起動した SSP に、nar をドラッグ＆ドロップしてください。</p>
     <p class="small">鐘が鳴り終わるたびに、集計のため ms.shillest.net と一度通信します。撞かれた数を見るときも、同じです。</p>
     <footer>
       <p>鐘の音は、Jnn 様の<a href="https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg">滋賀県姨綺耶山長命寺の梵鐘</a>（<a href="https://creativecommons.org/licenses/by/2.1/jp/deed.ja">CC BY 2.1 JP</a>）を加工したものです。</p>
-      <p><a href="https://github.com/ponapalt/bonsyou">GitHub</a>　SSP BUGTRAQ</p>
+      <p><a href="https://github.com/ponapalt/bonsyou">GitHub</a>　SSP BUGTRAQ &amp; Claudia</p>
       <p>それでは、鳴り終わるまで、そのままでお待ちください。</p>
     </footer>
+    <div class="credit">制作・著作
+      <svg viewBox="0 0 184 56" role="img" aria-label="GON"><g fill="none" stroke="currentColor" stroke-width="12"><path d="M43.98 13.61A21.5 21.5 0 1 0 49.29 31H31"/><circle cx="92" cy="28" r="21.5"/></g><g fill="currentColor"><circle cx="92" cy="28" r="6"/><path d="M133 55V1H145L169 35V1H181V55H169L145 21V55Z"/></g></svg>
+    </div>
   </div>
 </section>
 
@@ -128,13 +154,15 @@ footer { margin-top: 5rem; }
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const c = document.getElementById('snow'), g = c.getContext('2d');
-  let w, h, want = 1, wind = 1, last = 0;
+  const root = document.documentElement, light = () => root.dataset.theme === 'light';
+  let w, h, scene, want = 1, wind = 1, last = 0;
   const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2, s: Math.random() * 6.28 }));
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); draw(0); };
   const draw = dt => {
     wind += (want - wind) * Math.min(dt * .7, 1);
-    g.clearRect(0, 0, w, h); g.fillStyle = '#e6ecf5';
+    g.clearRect(0, 0, w, h); const day = light();
     for (const f of flakes) {
+      g.fillStyle = !day ? '#e6ecf5' : f.r > 1.6 ? '#d2452b' : '#e08a1e';
       f.y = (f.y + wind * dt * (.018 + f.r * .014) + 1) % 1; f.s += dt * .5 * Math.abs(wind);
       g.globalAlpha = .2 + f.r * .17; g.beginPath(); g.arc(f.x * w + Math.sin(f.s) * 14, f.y * h, f.r, 0, 6.28); g.fill();
     }
@@ -143,11 +171,28 @@ footer { margin-top: 5rem; }
   addEventListener('resize', size); size(); requestAnimationFrame(tick);
   calm.addEventListener('change', () => requestAnimationFrame(tick));
 
-  // 場面ごとの雪。日付の変わる手前で止まり、そのあとは空へ帰る
+  // 場面ごとの雪。日付の変わる手前で止まり、そのあとは空へ帰る。年が明けたら、火の粉が昇るだけ
+  const blow = () => { want = light() ? -.8 : { still: 0, up: -.6 }[scene] ?? 1; };
   const scenes = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) want = { still: 0, up: -.6 }[e.target.dataset.snow] ?? 1;
+    if (e.isIntersecting) { scene = e.target.dataset.snow; blow(); }
   }), { rootMargin: '-50% 0px -50% 0px' });
   document.querySelectorAll('section').forEach(s => scenes.observe(s));
+
+  // 年を越す、戻す
+  const year = document.getElementById('year');
+  const turn = t => {
+    root.dataset.theme = t; const n = t === 'light';
+    year.textContent = n ? '年を戻す' : '年を越す';
+    year.setAttribute('aria-label', n ? '年を戻す（ダークモードにする）' : '年を越す（ライトモードにする）');
+    document.querySelector('meta[name=theme-color]').content = n ? '#f5f3f2' : '#0b101c';
+    blow(); draw(0);
+  };
+  year.addEventListener('click', () => {
+    const t = light() ? 'dark' : 'light';
+    try { localStorage.setItem('bonsyou-theme', t); } catch {}
+    turn(t);
+  });
+  turn(root.dataset.theme); year.hidden = false;
 
   // 目を離しているあいだに
   const first = document.getElementById('first'); let seen = false;

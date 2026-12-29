@@ -1,4 +1,4 @@
 charset, UTF-8
 type,ghost
-name,梵鐘/MMOBPG
+name,梵鐘2.0/MMOBPG
 directory,bonsyou

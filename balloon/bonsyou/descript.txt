@@ -2,11 +2,11 @@ charset,UTF-8
 type,balloon
 name,梵鐘
 
-craftman,SSP BUGTRAQ
-craftmanw,SSP BUGTRAQ
+craftman,SSP BUGTRAQ & Claudia
+craftmanw,SSP BUGTRAQ & Claudia
 craftmanurl,https://github.com/ponapalt/bonsyou
 
-// ゴースト「梵鐘/MMOBPG」の専用バルーン（SSP 2.9.54 以降）。ゴーストと一緒に更新されるので homeurl は書かない
+// ゴースト「梵鐘2.0/MMOBPG」の専用バルーン（SSP 2.9.54 以降）。ゴーストと一緒に更新されるので homeurl は書かない
 // 画像は devtools/svg/balloon.py が作る
 
 use_self_alpha,1

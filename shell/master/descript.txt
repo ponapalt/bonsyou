@@ -1,8 +1,8 @@
 charset,UTF-8
 
-craftman,SSP BUGTRAQ
+craftman,SSP BUGTRAQ & Claudia
 craftmanurl,http://ssp.shillest.net/
-craftmanw,SSP BUGTRAQ
+craftmanw,SSP BUGTRAQ & Claudia
 
 name,Master
 type,shell

@@ -1,11 +1,11 @@
 //meta info
 type,ghost
-name,梵鐘/MMOBPG
+name,梵鐘2.0/MMOBPG
 uuid,g81K/BpjEAzMDX/+csDnCA==
 sakura.name,梵鐘
 kero.name,撞木
 has_terms,0
-craftman,SSP BUGTRAQ
+craftman,SSP BUGTRAQ & Claudia
 craftmanurl,https://github.com/ponapalt/bonsyou
 homeurl,https://ponadocs.shillest.net/bonsyou/
 languages,Japanese

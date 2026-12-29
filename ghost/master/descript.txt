@@ -1,9 +1,9 @@
 charset,UTF-8
 
-name,梵鐘/MMOBPG
+name,梵鐘2.0/MMOBPG
 type,ghost
 
-craftman,SSP BUGTRAQ
+craftman,SSP BUGTRAQ & Claudia
 craftmanurl,https://github.com/ponapalt/bonsyou
 
 sakura.name,梵鐘

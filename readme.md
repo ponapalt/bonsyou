@@ -1,8 +1,8 @@
-# 梵鐘/MMOBPG
+# 梵鐘2.0/MMOBPG
 
 伺か（SSP）用のゴースト。梵鐘（`\0`）と撞木（`\1`）が登場する。
 
-- 作者: SSP BUGTRAQ
+- 作者: SSP BUGTRAQ & Claudia
 - 公開: 2011 年末
 - 最終改修: 2026 年
 
