@@ -1,7 +1,7 @@
 charset,UTF-8
 
 craftman,SSP BUGTRAQ & Claudia
-craftmanurl,http://ssp.shillest.net/
+craftmanurl,https://ponadocs.shillest.net/bonsyou/
 craftmanw,SSP BUGTRAQ & Claudia
 
 name,Master
