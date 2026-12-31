@@ -461,7 +461,7 @@ def goal():
     x, y = GOAL
     defs = [radial('in', x, y + 4, 58, [(0, '#fff2a8'), (.12, '#d98a2a'), (.32, '#3c2a52'), (.7, '#120c24'), (1, '#05030c')]),
             linear('au', 0, y - 46, 0, y + 46, [(0, '#fff6cf'), (.4, '#d99a2c'), (.6, '#7a4a14'), (1, '#ffdf80')]),
-            linear('fu', 0, 82, 0, 112, [(0, '#e8304a'), (1, '#8a0a24')])]
+            linear('fu', 0, 14, 0, 44, [(0, '#e8304a'), (1, '#8a0a24')])]
     out = [f'<ellipse cx="{x}" cy="{y}" rx="66" ry="45" fill="url(#in)" stroke="#2a1606" stroke-width="10"/>',
            f'<ellipse cx="{x}" cy="{y}" rx="66" ry="45" fill="none" stroke="url(#au)" stroke-width="7"/>']
     for k in (.8, .6, .42, .27):                        # 奥へ続く、鐘の内側の輪
@@ -471,9 +471,9 @@ def goal():
         a = math.radians(i * 30 + 15)
         out.append(f'<circle cx="{n(x + 66 * math.cos(a))}" cy="{n(y + 45 * math.sin(a))}" r="2.6" '
                    f'fill="{"#fffbe0" if i % 2 else "#ff5a4a"}" stroke="#4a2c0c" stroke-width=".9"/>')
-    out += [path('M12 82H188L181 97L188 112H12L19 97Z', 'url(#fu)', '#2a0610', 5), path('M12 82H188L181 97L188 112H12L19 97Z',
+    out += [path('M12 14H188L181 29L188 44H12L19 29Z', 'url(#fu)', '#2a0610', 5), path('M12 14H188L181 29L188 44H12L19 29Z',
                                                                                  'url(#fu)', '#ffd76a', 2.2)]
-    out += layers(text('108の煩悩を鐘の中へ', 'sans', 900, (27, 89.5, 146, 15)), ('#3a0410', '#3a0410', 3, .4, .8),
+    out += layers(text('108の煩悩を鐘のゴールに', 'sans', 900, (25, 21.5, 150, 15)), ('#3a0410', '#3a0410', 3, .4, .8),
                   ('#fff8dc', None, 1, 0, 0))
     return (200, 300), defs, out
 

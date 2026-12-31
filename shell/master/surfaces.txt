@@ -1908,7 +1908,7 @@ element6,overlay,surface2156.png,76,227,--scaling,64%,64%
 element7,overlay,surface2155.png,143,157,--scaling,88%,88%
 element8,overlay,surface2156.png,135,178,--scaling,88%,88%
 element9,overlay,surface2154.png,126,198,--scaling,88%,88%
-element10,overlay,surface2153.png,36,18,--scaling,64%,64%
+element10,overlay,surface2153.png,36,62,--scaling,64%,64%
 }
 
 surface2169
@@ -1925,7 +1925,7 @@ element8,overlay,surface2154.png,115,216,--scaling,81%,81%
 element9,overlay,surface2156.png,2,132
 element10,overlay,surface2154.png,2,157
 element11,overlay,surface2155.png,2,182
-element12,overlay,surface2153.png,27,18,--scaling,73%,73%
+element12,overlay,surface2153.png,27,62,--scaling,73%,73%
 }
 
 surface2170
@@ -1942,7 +1942,7 @@ element8,overlay,surface2154.png,103,240,--scaling,75%,75%
 element9,overlay,surface2156.png,8,139,--scaling,94%,94%
 element10,overlay,surface2154.png,12,163,--scaling,94%,94%
 element11,overlay,surface2155.png,17,187,--scaling,94%,94%
-element12,overlay,surface2153.png,18,12,--scaling,82%,82%
+element12,overlay,surface2153.png,18,56,--scaling,82%,82%
 }
 
 surface2171
@@ -1960,7 +1960,7 @@ element9,overlay,surface2154.png,93,227,--scaling,64%,64%
 element10,overlay,surface2156.png,14,157,--scaling,88%,88%
 element11,overlay,surface2154.png,23,178,--scaling,88%,88%
 element12,overlay,surface2155.png,31,198,--scaling,88%,88%
-element13,overlay,surface2153.png,9,12,--scaling,91%,91%
+element13,overlay,surface2153.png,9,56,--scaling,91%,91%
 }
 
 surface2172
@@ -1980,7 +1980,7 @@ element11,overlay,surface2155.png,46,216,--scaling,81%,81%
 element12,overlay,surface2154.png,150,132
 element13,overlay,surface2155.png,150,157
 element14,overlay,surface2156.png,150,182
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2173
@@ -1997,7 +1997,7 @@ element8,overlay,surface2155.png,61,240,--scaling,75%,75%
 element9,overlay,surface2154.png,147,139,--scaling,94%,94%
 element10,overlay,surface2155.png,142,163,--scaling,94%,94%
 element11,overlay,surface2156.png,138,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2174
@@ -2015,7 +2015,7 @@ element9,overlay,surface2155.png,76,227,--scaling,64%,64%
 element10,overlay,surface2154.png,143,157,--scaling,88%,88%
 element11,overlay,surface2155.png,135,178,--scaling,88%,88%
 element12,overlay,surface2156.png,126,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,6
+element13,overlay,surface2153.png,0,50
 }
 
 surface2175
@@ -2035,7 +2035,7 @@ element11,overlay,surface2156.png,115,216,--scaling,81%,81%
 element12,overlay,surface2155.png,2,132
 element13,overlay,surface2156.png,2,157
 element14,overlay,surface2154.png,2,182
-element15,overlay,surface2153.png,0,9
+element15,overlay,surface2153.png,0,53
 }
 
 surface2176
@@ -2052,7 +2052,7 @@ element8,overlay,surface2156.png,103,240,--scaling,75%,75%
 element9,overlay,surface2155.png,8,139,--scaling,94%,94%
 element10,overlay,surface2156.png,12,163,--scaling,94%,94%
 element11,overlay,surface2154.png,17,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,6
+element12,overlay,surface2153.png,0,50
 }
 
 surface2177
@@ -2070,7 +2070,7 @@ element9,overlay,surface2156.png,93,227,--scaling,64%,64%
 element10,overlay,surface2155.png,14,157,--scaling,88%,88%
 element11,overlay,surface2156.png,23,178,--scaling,88%,88%
 element12,overlay,surface2154.png,31,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,9
+element13,overlay,surface2153.png,0,53
 }
 
 surface2178
@@ -2090,7 +2090,7 @@ element11,overlay,surface2154.png,46,216,--scaling,81%,81%
 element12,overlay,surface2156.png,150,132
 element13,overlay,surface2154.png,150,157
 element14,overlay,surface2155.png,150,182
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2179
@@ -2107,7 +2107,7 @@ element8,overlay,surface2154.png,61,240,--scaling,75%,75%
 element9,overlay,surface2156.png,147,139,--scaling,94%,94%
 element10,overlay,surface2154.png,142,163,--scaling,94%,94%
 element11,overlay,surface2155.png,138,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2180
@@ -2125,7 +2125,7 @@ element9,overlay,surface2154.png,76,227,--scaling,64%,64%
 element10,overlay,surface2156.png,143,157,--scaling,88%,88%
 element11,overlay,surface2154.png,135,178,--scaling,88%,88%
 element12,overlay,surface2155.png,126,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,6
+element13,overlay,surface2153.png,0,50
 }
 
 surface2181
@@ -2145,7 +2145,7 @@ element11,overlay,surface2155.png,115,216,--scaling,81%,81%
 element12,overlay,surface2154.png,2,132
 element13,overlay,surface2155.png,2,157
 element14,overlay,surface2156.png,2,182
-element15,overlay,surface2153.png,0,9
+element15,overlay,surface2153.png,0,53
 }
 
 surface2182
@@ -2162,7 +2162,7 @@ element8,overlay,surface2155.png,103,240,--scaling,75%,75%
 element9,overlay,surface2154.png,8,139,--scaling,94%,94%
 element10,overlay,surface2155.png,12,163,--scaling,94%,94%
 element11,overlay,surface2156.png,17,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,6
+element12,overlay,surface2153.png,0,50
 }
 
 surface2183
@@ -2180,7 +2180,7 @@ element9,overlay,surface2155.png,93,227,--scaling,64%,64%
 element10,overlay,surface2154.png,14,157,--scaling,88%,88%
 element11,overlay,surface2155.png,23,178,--scaling,88%,88%
 element12,overlay,surface2156.png,31,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,9
+element13,overlay,surface2153.png,0,53
 }
 
 surface2184
@@ -2200,7 +2200,7 @@ element11,overlay,surface2156.png,46,216,--scaling,81%,81%
 element12,overlay,surface2155.png,150,132
 element13,overlay,surface2156.png,150,157
 element14,overlay,surface2154.png,150,182
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2185
@@ -2217,7 +2217,7 @@ element8,overlay,surface2156.png,61,240,--scaling,75%,75%
 element9,overlay,surface2155.png,147,139,--scaling,94%,94%
 element10,overlay,surface2156.png,142,163,--scaling,94%,94%
 element11,overlay,surface2154.png,138,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2186
@@ -2235,7 +2235,7 @@ element9,overlay,surface2156.png,76,227,--scaling,64%,64%
 element10,overlay,surface2155.png,143,157,--scaling,88%,88%
 element11,overlay,surface2156.png,135,178,--scaling,88%,88%
 element12,overlay,surface2154.png,126,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,6
+element13,overlay,surface2153.png,0,50
 }
 
 surface2187
@@ -2255,7 +2255,7 @@ element11,overlay,surface2154.png,115,216,--scaling,81%,81%
 element12,overlay,surface2156.png,2,132
 element13,overlay,surface2154.png,2,157
 element14,overlay,surface2155.png,2,182
-element15,overlay,surface2153.png,0,9
+element15,overlay,surface2153.png,0,53
 }
 
 surface2188
@@ -2272,7 +2272,7 @@ element8,overlay,surface2154.png,103,240,--scaling,75%,75%
 element9,overlay,surface2156.png,8,139,--scaling,94%,94%
 element10,overlay,surface2154.png,12,163,--scaling,94%,94%
 element11,overlay,surface2155.png,17,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,6
+element12,overlay,surface2153.png,0,50
 }
 
 surface2189
@@ -2290,7 +2290,7 @@ element9,overlay,surface2154.png,93,227,--scaling,64%,64%
 element10,overlay,surface2156.png,14,157,--scaling,88%,88%
 element11,overlay,surface2154.png,23,178,--scaling,88%,88%
 element12,overlay,surface2155.png,31,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,9
+element13,overlay,surface2153.png,0,53
 }
 
 surface2190
@@ -2310,7 +2310,7 @@ element11,overlay,surface2155.png,46,216,--scaling,81%,81%
 element12,overlay,surface2154.png,150,132
 element13,overlay,surface2155.png,150,157
 element14,overlay,surface2156.png,150,182
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2191
@@ -2327,7 +2327,7 @@ element8,overlay,surface2155.png,61,240,--scaling,75%,75%
 element9,overlay,surface2154.png,147,139,--scaling,94%,94%
 element10,overlay,surface2155.png,142,163,--scaling,94%,94%
 element11,overlay,surface2156.png,138,187,--scaling,94%,94%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2192
@@ -2345,7 +2345,7 @@ element9,overlay,surface2155.png,76,227,--scaling,64%,64%
 element10,overlay,surface2154.png,143,157,--scaling,88%,88%
 element11,overlay,surface2155.png,135,178,--scaling,88%,88%
 element12,overlay,surface2156.png,126,198,--scaling,88%,88%
-element13,overlay,surface2153.png,0,6
+element13,overlay,surface2153.png,0,50
 }
 
 surface2193
@@ -2368,7 +2368,7 @@ element14,overlay,surface2154.png,2,182
 element15,overlay,surface2156.png,150,132
 element16,overlay,surface2154.png,150,157
 element17,overlay,surface2155.png,150,182
-element18,overlay,surface2153.png,0,9
+element18,overlay,surface2153.png,0,53
 }
 
 surface2194
@@ -2388,7 +2388,7 @@ element11,overlay,surface2154.png,17,187,--scaling,94%,94%
 element12,overlay,surface2156.png,147,139,--scaling,94%,94%
 element13,overlay,surface2154.png,142,163,--scaling,94%,94%
 element14,overlay,surface2155.png,138,187,--scaling,94%,94%
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2195
@@ -2409,7 +2409,7 @@ element12,overlay,surface2154.png,31,198,--scaling,88%,88%
 element13,overlay,surface2156.png,143,157,--scaling,88%,88%
 element14,overlay,surface2154.png,135,178,--scaling,88%,88%
 element15,overlay,surface2155.png,126,198,--scaling,88%,88%
-element16,overlay,surface2153.png,0,9
+element16,overlay,surface2153.png,0,53
 }
 
 surface2196
@@ -2429,7 +2429,7 @@ element11,overlay,surface2154.png,46,216,--scaling,81%,81%
 element12,overlay,surface2156.png,140,187,--scaling,81%,81%
 element13,overlay,surface2154.png,128,201,--scaling,81%,81%
 element14,overlay,surface2155.png,115,216,--scaling,81%,81%
-element15,overlay,surface2153.png,0,6
+element15,overlay,surface2153.png,0,50
 }
 
 surface2197
@@ -2446,7 +2446,7 @@ element8,overlay,surface2154.png,61,240,--scaling,75%,75%
 element9,overlay,surface2156.png,137,228,--scaling,75%,75%
 element10,overlay,surface2154.png,120,234,--scaling,75%,75%
 element11,overlay,surface2155.png,103,240,--scaling,75%,75%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2198
@@ -2465,7 +2465,7 @@ element10,overlay,surface2154.png,76,227,--scaling,64%,64%
 element11,overlay,surface2156.png,137,217,--scaling,64%,64%
 element12,overlay,surface2154.png,115,222,--scaling,64%,64%
 element13,overlay,surface2155.png,93,227,--scaling,64%,64%
-element14,overlay,surface2153.png,0,6
+element14,overlay,surface2153.png,0,50
 }
 
 surface2199
@@ -2482,7 +2482,7 @@ element8,overlay,surface2154.png,88,214,--scaling,52%,52%
 element9,overlay,surface2156.png,134,206,--scaling,52%,52%
 element10,overlay,surface2154.png,110,210,--scaling,52%,52%
 element11,overlay,surface2155.png,87,214,--scaling,52%,52%
-element12,overlay,surface2153.png,0,9
+element12,overlay,surface2153.png,0,53
 }
 
 surface2200
@@ -2496,7 +2496,7 @@ element5,overlay,surface2154.png,95,200,--scaling,41%,41%
 element6,overlay,surface2156.png,125,195,--scaling,41%,41%
 element7,overlay,surface2154.png,105,198,--scaling,41%,41%
 element8,overlay,surface2155.png,85,200,--scaling,41%,41%
-element9,overlay,surface2153.png,0,6
+element9,overlay,surface2153.png,0,50
 }
 
 surface2201
@@ -2510,7 +2510,7 @@ element5,overlay,surface2154.png,97,187,--scaling,29%,29%
 element6,overlay,surface2156.png,112,185,--scaling,29%,29%
 element7,overlay,surface2154.png,101,186,--scaling,29%,29%
 element8,overlay,surface2155.png,89,187,--scaling,29%,29%
-element9,overlay,surface2153.png,0,9
+element9,overlay,surface2153.png,0,53
 }
 
 surface2202
@@ -2524,7 +2524,7 @@ element5,overlay,surface2154.png,96,174,--scaling,18%,18%
 element6,overlay,surface2156.png,96,174,--scaling,18%,18%
 element7,overlay,surface2154.png,96,174,--scaling,18%,18%
 element8,overlay,surface2155.png,96,174,--scaling,18%,18%
-element9,overlay,surface2153.png,0,6
+element9,overlay,surface2153.png,0,50
 }
 
 surface2203
