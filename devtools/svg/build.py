@@ -2,6 +2,7 @@
 
 使い方: python devtools/svg/build.py
 """
+import functools
 import math
 import shutil
 import sys
@@ -35,6 +36,7 @@ FX = {
     2121: (90, 'drop', 14, 1),      # MISS
     2131: (75, 'pop', 0, 1),        # フライングの初日の出
     2141: (90, 'pop', 0, 1),        # 広告
+    2151: (0, 'shoot', 0, 1),       # 108の煩悩を鐘の中へシュゥゥゥーッ!! 超!エキサイティン!!
 }
 POP = ((5, 55), (6, 85))            # 番号に足す数と、縮める割合（%）。飛び出してくるときのコマ
 BAR = ((3, 0), (4, 22), (5, 78), (6, 100))      # 読み込みのバーが伸びるコマ（2094 は空、2097 で 99%）
@@ -96,10 +98,79 @@ def shake():
     return [f'animation200.pattern{k},scaling,0,{w},{v},100' for k, (v, w) in enumerate(out)]
 
 
+def _put(i, x, y, r=100):
+    """画像 i を、真ん中が (x, y) になるように r% で重ねる。画像の外（負の座標）に出ない範囲で使う。"""
+    w, h = effects.EFFECTS[i]()[0]
+    left, top = max(0, round(x - w * r / 200)), max(0, round(y - h * r / 200))
+    return f'overlay,surface{i}.png,{left},{top}' + (f',--scaling,{r}%,{r}%' if r != 100 else '')
+
+
+def _toward(cx, cy, r):
+    """(cx, cy) が真ん中の絵を、穴を中心に r% へ縮めたときの、真ん中の位置。"""
+    gx, gy = effects.GOAL
+    return gx + (cx - gx) * r / 100, gy + (cy - gy) * r / 100
+
+
+@functools.lru_cache(None)
+def shoot():
+    """煩悩シュートのコマ（2160 以降）。[(番号, 待ち, element の行)]。待ちは、そのコマが出るまでの時間。
+
+    穴が開く → 左右から転がってくる煩悩の球を、2 本のパドルが交互に穴へ叩き込む（最後は同時） → 光る → 決め台詞 → 台詞も穴も、鐘の中へ吸い込まれる。
+    """
+    gx, gy = effects.GOAL
+    out = []
+
+    def add(wait, *els):
+        out.append((2160 + len(out), wait, [f'element{k},{e}' for k, e in enumerate(els)]))
+
+    def hole(r=100):
+        return _put(2152, *_toward(100, 150, r), r)
+    def paddles(left, right, r=100):
+        return [_put(2220 + 3 * s + p, *_toward(50 + 100 * s, 252.5, r), r) for s, p in enumerate((left, right))]
+    for r, t in ((25, 0), (65, 40), (100, 40)):
+        add(t, hole(r), *paddles(0, 0, r))
+    # 打つコマと、打つ側（0 が左、1 が右）。同じ側は 6 コマおき
+    hits = [(5 + 3 * k, k % 2) for k in range(10)] + [(35, 0), (35, 1)]
+    roll, flight = 5, 5                                 # 転がってくるコマ数と、穴に届くまでのコマ数
+    for f in range(hits[-1][0] + flight):
+        pose, balls, sparks = [0, 0], [], []
+        for k, (h, side) in enumerate(hits):
+            pose[side] = {-1: 1, 0: 2, 1: 1}.get(f - h, pose[side])
+            for m in range(3):
+                cx, cy = 45 + 17 * m, 246 + 6 * m       # パドルに載ったところ
+                if h - roll <= f < h:
+                    t = (f - h + roll) / (roll - 1)
+                    y0 = 156 + 25 * m
+                    x, y, size = 26 + (cx - 26) * t, y0 + (cy - y0) * t * t, round(100 - 25 * t)
+                elif h <= f < h + flight:
+                    t = (f - h + 1) / flight
+                    x = cx + (gx - cx) * t + (m - 1) * 14 * math.sin(math.pi * t)
+                    y, size = cy + (gy - cy) * t, round(75 - 57 * t)
+                else:
+                    continue
+                balls.append((size, _put(2154 + (k + m) % 3, 200 - x if side else x, y, size)))
+            if f == h:
+                sparks.append(_put(2157, 138 if side else 62, 244, 36))
+        balls.sort(key=lambda v: v[0])                  # 手前の（大きい）球ほど上に重ねる
+        up = f - hits[0][0]
+        shout = [_put(2153, 100, 42 - f % 2 * 3, min(100, 64 + up * 9))] if up >= 0 else []
+        add(500 if f == 0 else 45, hole(), *paddles(*pose), *sparks, *(v for _, v in balls), *shout)
+    for r in (45, 100):
+        add(45, hole(), *paddles(2, 2), _put(2157, gx, gy, r))
+    for r, t in ((50, 40), (80, 40), (100, 40)):
+        add(t, hole(), *paddles(2, 2), _put(2151, 100, 122, r))
+    for r in (75, 45, 20, 6):
+        add(2200 if r == 75 else 40, hole(r), *paddles(2, 2, r), _put(2151, *_toward(100, 122, r), r))
+    return out
+
+
 def effect(i):
     """エフェクト 1 つ分のコマ。(番号, 待ち, x, y, 不透明度)"""
     y, kind, move, _ = FX[i]
     w, h = effects.EFFECTS[i]()[0]
+    if kind == 'shoot':
+        f = [f'animation{i}.pattern{k},overlay,{s},{t},0,0' for k, (s, t, _) in enumerate(shoot())]
+        return [f'animation{i}.interval,none', *f, f'animation{i}.pattern{len(f)},overlay,-1,40,0,0']
     show, hold, wait = i, 2000, 60
     if kind == 'pop':
         f = [(i + k, 0 if n == 0 else 40, 0, y, 255) for n, (k, _) in enumerate(POP)] + [(i, 40, 0, y, 255)]
@@ -146,6 +217,8 @@ def parts(i):
                 # 「99%」の字に掛からないように、バーの高さだけを切り抜く
                 e.append(f'element1,overlay,surface{i + 1}.png,0,0,--clipping,0,0,{x + round(bw * r / 100)},51')
             out.append((i + k, e))
+    elif kind == 'shoot':
+        out += [(s, e) for s, _, e in shoot()]
     return out + [(n, [e]) for n, _, _, e in leaving(i)]
 
 

@@ -432,9 +432,102 @@ def advert():
     return (200, 100), defs, out
 
 
+# ---- 2151 煩悩シュート（2152 鐘の中、2153 掛け声、2154〜2156 煩悩の球、2157 光、2220〜2225 パドル） -------------------
+GOAL = (100, 178)                   # 穴の真ん中。球はここへ吸い込まれる
+
+
+def exciting():
+    """決め台詞。"""
+    rnd = random.Random(151)
+    pts = []
+    for i in range(44):
+        t, q = math.radians(i * 360 / 44 - 90), rnd.uniform(.9, 1) if i % 2 == 0 else .74
+        pts.append((100 + 98 * q * math.cos(t), 68 + 66 * q * math.sin(t)))
+    defs = [radial('bg', 100, 68, 98, [(0, '#fffde0'), (.45, '#ffe23a'), (.8, '#ff8a1f'), (1, '#e8203a')]),
+            linear('t1', 0, 10, 0, 64, [(0, '#fff3a0'), (.45, '#ff5a2a'), (.5, '#d00d28'), (1, '#ff7a3c')]),
+            linear('t2', 0, 66, 0, 106, [(0, '#e4fbff'), (.48, '#4cc4ff'), (.52, '#1767d8'), (1, '#4fb8ff')])]
+    out = [path(poly(pts), 'url(#bg)', '#5a0a2a', 3)]
+
+    def tilt(x, y):
+        return x - (y - 68) * .14, y - (x - 100) * .07
+    for s, box, f in (('超!', (62, 9, 82, 54), 't1'), ('エキサイティン!!', (14, 70, 172, 35), 't2')):
+        out += layers(text(s, 'sans', 900, box, track=-.04, warp=tilt), ('#1a0a38', '#1a0a38', 10, 1.4, 2.2),
+                      ('#fff', '#fff', 5, 0, 0), (f'url(#{f})', None, 1, 0, 0))
+    return (200, 136), defs, out + [spark(34, 34, 10), spark(170, 30, 11), spark(180, 108, 7), spark(24, 108, 7)]
+
+
+def goal():
+    """鐘の腹に開いた、鐘の中へ続く穴と、上の札。"""
+    x, y = GOAL
+    defs = [radial('in', x, y + 4, 58, [(0, '#fff2a8'), (.12, '#d98a2a'), (.32, '#3c2a52'), (.7, '#120c24'), (1, '#05030c')]),
+            linear('au', 0, y - 46, 0, y + 46, [(0, '#fff6cf'), (.4, '#d99a2c'), (.6, '#7a4a14'), (1, '#ffdf80')]),
+            linear('fu', 0, 82, 0, 112, [(0, '#e8304a'), (1, '#8a0a24')])]
+    out = [f'<ellipse cx="{x}" cy="{y}" rx="66" ry="45" fill="url(#in)" stroke="#2a1606" stroke-width="10"/>',
+           f'<ellipse cx="{x}" cy="{y}" rx="66" ry="45" fill="none" stroke="url(#au)" stroke-width="7"/>']
+    for k in (.8, .6, .42, .27):                        # 奥へ続く、鐘の内側の輪
+        out.append(f'<ellipse cx="{x}" cy="{n(y + 4 * (1 - k))}" rx="{n(62 * k)}" ry="{n(41 * k)}" fill="none" '
+                   f'stroke="#8fc4a8" stroke-width="1.3" opacity="{n(.25 + .5 * (1 - k))}"/>')
+    for i in range(12):                                 # 縁の電球
+        a = math.radians(i * 30 + 15)
+        out.append(f'<circle cx="{n(x + 66 * math.cos(a))}" cy="{n(y + 45 * math.sin(a))}" r="2.6" '
+                   f'fill="{"#fffbe0" if i % 2 else "#ff5a4a"}" stroke="#4a2c0c" stroke-width=".9"/>')
+    out += [path('M12 82H188L181 97L188 112H12L19 97Z', 'url(#fu)', '#2a0610', 5), path('M12 82H188L181 97L188 112H12L19 97Z',
+                                                                                 'url(#fu)', '#ffd76a', 2.2)]
+    out += layers(text('108の煩悩を鐘の中へ', 'sans', 900, (27, 89.5, 146, 15)), ('#3a0410', '#3a0410', 3, .4, .8),
+                  ('#fff8dc', None, 1, 0, 0))
+    return (200, 300), defs, out
+
+
+def shoot():
+    """掛け声。右へ行くほど大きくなる。"""
+    def w(x, y):
+        u = x / 200
+        return x, 44 - 16 * u + (y - 30) * (.55 + .65 * u)
+    t = text('シュゥゥゥーッ!!', 'sans', 900, (10, 12, 178, 36), track=-.06, warp=w)
+    defs = [linear('t', 0, 6, 0, 62, [(0, '#fff'), (.5, '#8ff0ff'), (1, '#1f8ae8')]),
+            linear('tr', 0, 0, 200, 0, [(0, '#3fd0ff', 0), (1, '#fff')])]
+    out = [path(f'M0 {a}L196 {b}L196 {b + 3}Z', 'url(#tr)', opacity=.85) for a, b in ((38, 3), (52, 34), (60, 56))]
+    return (200, 66), defs, out + layers(t, ('#10205a', '#10205a', 9, .8, 1.8), ('#fff', '#fff', 4.4, 0, 0),
+                                         ('url(#t)', None, 1, 0, 0))
+
+
+def ball(ch, c1, c2):
+    """煩悩の球。角と、一文字。"""
+    defs = ['<radialGradient id="b" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/>'
+            f'<stop offset=".3" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></radialGradient>']
+    return (48, 48), defs, [path('M10 15L8 2L20 8ZM38 15L40 2L28 8Z', '#ffd45a', '#2b0f45', 1.8),
+                            '<circle cx="24" cy="26" r="19.5" fill="url(#b)" stroke="#2b0f45" stroke-width="2.4"/>',
+                            *layers(text(ch, 'serif', 900, (13, 15, 22, 22)), ('#fff', '#fff', 3.6, 0, 0), ('#2b0f45', None, 1, 0, 0))]
+
+
+def flash():
+    x, y = 100, 80
+    defs = [radial('f', x, y, 80, [(0, '#fff'), (.35, '#fffbd0'), (.7, '#ffe04a', .8), (1, '#ffb52e', 0)])]
+    return (200, 160), defs, [f'<circle cx="{x}" cy="{y}" r="80" fill="url(#f)"/>', star(x, y, 78, 30, 14, fill='#fff', opacity=.9)]
+
+
+PADDLE = (22, 57, 62)               # 左のパドルの軸の位置（100x95 の絵の中）と、長さ
+SWING = (22, -5, -32)               # パドルの角度。下、途中、上
+
+
+def paddle(pose, right=False):
+    """球を打ち上げるパドル。右は左の裏返し。"""
+    x, y, r = PADDLE
+    defs = [linear('p', 0, -10, 0, 10, [(0, '#ff9a7a'), (.4, '#e8203a'), (1, '#8a0a24')]),
+            linear('q', 0, -10, 0, 10, [(0, '#fff6cf'), (.5, '#d99a2c'), (1, '#7a4a14')])]
+    arm = f'M0 -11L{r - 6} -6.5A6.5 6.5 0 0 1 {r - 6} 6.5L0 11A11 11 0 0 1 0 -11Z'
+    g = group([path(arm, '#fff', '#2a0610', 5), path(arm, 'url(#p)', '#ffd76a', 1.8),
+               path(f'M8 -5.5L{r - 9} -2.8', stroke='#fff', w=2, opacity=.65),
+               '<circle r="6.5" fill="url(#q)" stroke="#2a0610" stroke-width="1.6"/>'],
+              transform=f'translate({x} {y}) rotate({SWING[pose]})')
+    return (100, 95), defs, [group([g], transform='translate(100 0) scale(-1 1)') if right else g]
+
+
 EFFECTS = {2001: goon, 2011: nirvana, 2021: card, 2031: great, 2041: fatality, 2051: homerun, 2061: combo, 2071: dispel,
            2081: frozen, 2091: loading, 2092: loading_bar, 2101: trophy, 2111: nirvana_end, 2121: miss, 2131: sunrise,
-           2141: advert}
+           2141: advert, 2151: exciting, 2152: goal, 2153: shoot, 2154: lambda: ball('煩', '#e08aff', '#7a2ab8'),
+           2155: lambda: ball('悩', '#7fd4ff', '#1f5fc0'), 2156: lambda: ball('欲', '#ff9a9a', '#c01f3a'), 2157: flash,
+           **{2220 + 3 * s + p: (lambda p=p, s=s: paddle(p, s == 1)) for s in (0, 1) for p in range(3)}}
 
 
 def draw(i):
