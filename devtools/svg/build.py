@@ -37,6 +37,7 @@ FX = {
     2131: (75, 'pop', 0, 1),        # フライングの初日の出
     2141: (90, 'pop', 0, 1),        # 広告
     2151: (0, 'shoot', 0, 1),       # 108の煩悩を鐘のゴールにシュゥゥゥーッ!! 超!エキサイティン!!
+    2231: (0, 'asmr', 0, 0),        # 鐘ASMR。音も左右に振るので、くじは辞書が引く（EffectAnimation）
 }
 POP = ((5, 55), (6, 85))            # 番号に足す数と、縮める割合（%）。飛び出してくるときのコマ
 BAR = ((3, 0), (4, 22), (5, 78), (6, 100))      # 読み込みのバーが伸びるコマ（2094 は空、2097 で 99%）
@@ -164,6 +165,38 @@ def shoot():
     return out
 
 
+# 鐘の音を左右に振る (時刻 ms, 左右 -90〜90)。yaya_all.txt の AsmrPan と同じにする
+PAN = ((800, 0), (1400, -90), (2400, -90), (3400, 90), (4800, 90), (5600, -90), (6800, -90), (7300, 90), (7900, -90), (8500, 90),
+       (9500, 0))
+ASMR = 2246                         # 左右が真ん中のコマ。15 ごとに 1 つずつ、2240（左）〜2252（右）
+
+
+def asmr():
+    """鐘ASMR のコマ。[(番号, element の行)]。2253 と 2254 は、左右に寄りきったときの、音の波が揺れるコマ。"""
+    x, y, w = effects.PAN
+
+    def pose(b, wave):
+        els = [_put(2231, 100, 150), _put(2234, x + w * b / 90, y)]
+        if abs(b) >= 60:
+            els.append(_put(2233 if b > 0 else 2232, 145 if b > 0 else 55, 100, wave))
+        return [f'element{k},{e}' for k, e in enumerate(els)]
+    return [(ASMR + k, pose(15 * k, 100)) for k in range(-6, 7)] + [(2253, pose(-90, 90)), (2254, pose(90, 90))]
+
+
+def asmr_seq():
+    """[(時刻, 番号, 不透明度)]。"""
+    seq = [(60 * k, ASMR, a) for k, a in enumerate((50, 110, 180, 255))]
+    for t in range(PAN[0][0], PAN[-1][0] + 1, 100):
+        (t0, b0), (t1, b1) = next((p, q) for p, q in zip(PAN, PAN[1:]) if p[0] <= t <= q[0])
+        b = b0 + (b1 - b0) * (t - t0) / (t1 - t0)
+        s = ASMR + math.floor(b / 15 + .5)
+        if abs(b) == 90 and t // 200 % 2:
+            s = 2254 if b > 0 else 2253
+        if s != seq[-1][1]:
+            seq.append((t, s, 255))
+    return seq + [(10500 + 80 * k, ASMR, a) for k, a in enumerate((200, 140, 80, 30))]
+
+
 def effect(i):
     """エフェクト 1 つ分のコマ。(番号, 待ち, x, y, 不透明度)"""
     y, kind, move, _ = FX[i]
@@ -171,6 +204,12 @@ def effect(i):
     if kind == 'shoot':
         f = [f'animation{i}.pattern{k},overlay,{s},{t},0,0' for k, (s, t, _) in enumerate(shoot())]
         return [f'animation{i}.interval,none', *f, f'animation{i}.pattern{len(f)},overlay,-1,40,0,0']
+    if kind == 'asmr':
+        out, last = [f'animation{i}.interval,none'], 0
+        for k, (t, s, a) in enumerate(asmr_seq()):
+            out.append(f'animation{i}.pattern{k},overlay,{s},{t - last},0,0' + (f',--alpha,{a}' if a < 255 else ''))
+            last = t
+        return out + [f'animation{i}.pattern{len(out) - 1},overlay,-1,80,0,0']
     show, hold, wait = i, 2000, 60
     if kind == 'pop':
         f = [(i + k, 0 if n == 0 else 40, 0, y, 255) for n, (k, _) in enumerate(POP)] + [(i, 40, 0, y, 255)]
@@ -219,6 +258,8 @@ def parts(i):
             out.append((i + k, e))
     elif kind == 'shoot':
         out += [(s, e) for s, _, e in shoot()]
+    elif kind == 'asmr':
+        out += asmr()
     return out + [(n, [e]) for n, _, _, e in leaving(i)]
 
 

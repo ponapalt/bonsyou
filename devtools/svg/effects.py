@@ -523,11 +523,61 @@ def paddle(pose, right=False):
     return (100, 95), defs, [group([g], transform='translate(100 0) scale(-1 1)') if right else g]
 
 
+# ---- 2231 鐘ASMR（2232 左の耳元の音、2233 右の耳元の音、2234 左右の位置を示すつまみ） ----------------------
+PAN = (100, 256, 62)                # つまみの真ん中の位置と、左右に動く幅
+
+
+def ear(x, y):
+    """左耳の形のマイク。"""
+    return group([f'<circle r="25" fill="url(#mic)" stroke="#0c0d14" stroke-width="2"/>',
+                  path('M7 -17C-5 -24 -17 -15 -15 -2C-14 7 -8 9 -7 16C-5 22 4 21 5 14C6 8 11 5 11 -3C12 -9 11 -14 7 -17Z',
+                       'url(#skin)', '#6b3a32', 1.8),
+                  path('M5 -12C-3 -17 -11 -11 -9 -2C-8 3 -4 4 -4 9M4 -7C-2 -9 -5 -4 -2 0C1 3 3 1 4 4', stroke='#a8604f', w=1.6)],
+                 transform=f'translate({x} {y})')
+
+
+def asmr():
+    """配信の画面。両側に耳の形のマイク、下に左右の位置。"""
+    x, y, w = PAN
+    defs = [linear('p', 0, 0, 200, 0, [(0, '#3a2350'), (1, '#1a1836')]),
+            radial('mic', -6, -8, 34, [(0, '#5a5f74'), (1, '#1c1e2a')]),
+            radial('skin', -4, -6, 26, [(0, '#ffe6d8'), (1, '#e8a890')]),
+            linear('t', 0, 9, 0, 24, [(0, '#fff'), (1, '#ffb8dc')])]
+
+    def panel(y0, y1):
+        return path(f'M10 {y0}H190A7 7 0 0 1 197 {y0 + 7}V{y1 - 7}A7 7 0 0 1 190 {y1}H10A7 7 0 0 1 3 {y1 - 7}V{y0 + 7}'
+                    f'A7 7 0 0 1 10 {y0}Z', 'url(#p)', '#ffb8dc', 1.6, fill_opacity=.93)
+    out = [panel(4, 46), path(d(text('【鐘ASMR】', 'sans', 900, (12, 9.5, 88, 15))), 'url(#t)'),
+           path('M158 10H190V22H158Z', '#e0202c'), label('LIVE', 174, 12, 8, '#fff', 900, width=23, anchor='c'),
+           label('耳元でささやく除夜の鐘', 14, 29.5, 11, '#ffe6f4', 700, width=138),
+           ear(29, 160), group([ear(29, 160)], transform='translate(200 0) scale(-1 1)'),
+           panel(238, 292), path(f'M{x - w} {y}H{x + w}', stroke='#0c0d1c', w=7), path(f'M{x - w} {y}H{x + w}', stroke='#8f86b8', w=3),
+           path(f'M{x} {y - 6}V{y + 6}', stroke='#ffe6f4', w=1.4),
+           label('左', 13, y - 6, 12, '#ffb8dc', 900, width=12), label('右', 187, y - 6, 12, '#ffb8dc', 900, width=12, anchor='r'),
+           label('※イヤホン推奨', 12, 274, 9, '#d8cff0', width=62), label('※左右に振る意味はありません', 188, 274, 9, '#d8cff0', width=108, anchor='r')]
+    return (200, 300), defs, out
+
+
+def whisper(right=False):
+    """耳元で鳴る音。波だけを左右で裏返し、文字は裏返さない。"""
+    waves = [path(f'M{44 - r} {n(62 - r * .7)}Q{n(44 - r * 1.45)} 62 {44 - r} {n(62 + r * .7)}', stroke=c, w=w)
+             for r in (8, 18, 28) for c, w in (('#5a2a6e', 5), ('#ffd0ea', 2.6))]
+    t = text('ご〜ん…', 'serif', 900, (8, 10, 74, 22), warp=lambda x, y: (x, y + 2.5 * math.sin(x / 11)))
+    body = [group(waves, transform='translate(90 0) scale(-1 1)') if right else group(waves)]
+    return (90, 92), [], body + layers(t, ('#5a2a6e', '#5a2a6e', 6.5, .5, 1), ('#fff', None, 1, 0, 0))
+
+
+def knob():
+    return (24, 24), [radial('k', 9, 8, 14, [(0, '#fff'), (.5, '#ff9fd0'), (1, '#c8408c')])], [
+        '<circle cx="12" cy="12" r="9" fill="url(#k)" stroke="#3a1030" stroke-width="2"/>']
+
+
 EFFECTS = {2001: goon, 2011: nirvana, 2021: card, 2031: great, 2041: fatality, 2051: homerun, 2061: combo, 2071: dispel,
            2081: frozen, 2091: loading, 2092: loading_bar, 2101: trophy, 2111: nirvana_end, 2121: miss, 2131: sunrise,
            2141: advert, 2151: exciting, 2152: goal, 2153: shoot, 2154: lambda: ball('煩', '#e08aff', '#7a2ab8'),
            2155: lambda: ball('悩', '#7fd4ff', '#1f5fc0'), 2156: lambda: ball('欲', '#ff9a9a', '#c01f3a'), 2157: flash,
-           **{2220 + 3 * s + p: (lambda p=p, s=s: paddle(p, s == 1)) for s in (0, 1) for p in range(3)}}
+           **{2220 + 3 * s + p: (lambda p=p, s=s: paddle(p, s == 1)) for s in (0, 1) for p in range(3)},
+           2231: asmr, 2232: whisper, 2233: lambda: whisper(True), 2234: knob}
 
 
 def draw(i):
