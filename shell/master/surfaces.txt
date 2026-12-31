@@ -36,6 +36,9 @@ animation37.pattern0,add,1107,0,0,0
 animation38.interval,bind
 animation38.pattern0,add,1108,0,0,0
 
+animation39.interval,bind
+animation39.pattern0,add,1109,0,0,0
+
 animation134.interval,bind+always
 animation134.pattern0,overlay,1114,130,0,0
 animation134.pattern1,overlay,1124,130,0,0
@@ -813,6 +816,9 @@ animation46.pattern0,add,1320,0,0,0
 animation47.interval,bind
 animation47.pattern0,add,1340,0,0,0
 
+animation48.interval,bind
+animation48.pattern0,add,1360,0,0,0
+
 animation100.interval,none
 animation100.pattern0,replace,1201,0,0,0
 animation100.pattern1,replace,1202,30,0,0
@@ -996,6 +1002,29 @@ animation107.pattern17,replace,1347,50,0,0
 animation107.pattern18,replace,1346,50,0,0
 animation107.pattern19,replace,1340,50,0,0
 animation107.pattern20,replace,-1,10,0,0
+
+animation108.interval,none
+animation108.pattern0,replace,1361,0,0,0
+animation108.pattern1,replace,1362,30,0,0
+animation108.pattern2,replace,1363,30,0,0
+animation108.pattern3,replace,1364,30,0,0
+animation108.pattern4,replace,1365,30,0,0
+animation108.pattern5,replace,1364,200,0,0
+animation108.pattern6,replace,1363,10,0,0
+animation108.pattern7,replace,1362,10,0,0
+animation108.pattern8,replace,1361,10,0,0
+animation108.pattern9,replace,1360,10,0,0
+animation108.pattern10,replace,1366,10,0,0
+animation108.pattern11,replace,1367,10,0,0
+animation108.pattern12,replace,1368,10,0,0
+animation108.pattern13,replace,1369,10,0,0
+animation108.pattern14,replace,1370,10,0,0
+animation108.pattern15,replace,1369,500,0,0
+animation108.pattern16,replace,1368,50,0,0
+animation108.pattern17,replace,1367,50,0,0
+animation108.pattern18,replace,1366,50,0,0
+animation108.pattern19,replace,1360,50,0,0
+animation108.pattern20,replace,-1,10,0,0
 
 }
 

@@ -18,7 +18,7 @@
 ## ライセンス
 
 - 辞書、シェル: NYSL / パブリックドメイン（`readme.md`）
-- シェル `shell/master/` の絵は、Claude が書いた Python（`devtools/svg/`）が座標から描く SVG（メニューの画像は除く）。鐘は、以前のシェルの元だった三井寺の弁慶の引き摺り鐘の写真（パブリックドメイン）をお手本にした。文字は Noto Sans JP / Noto Serif JP（SIL OFL）の輪郭を変形したもの
+- シェル `shell/master/` の絵は、Claude が書いた Python（`devtools/svg/`）が座標から描く SVG（メニューの画像と、着せ替え「昔の鐘」「昔の撞木」は除く）。鐘は、以前のシェルの元だった三井寺の弁慶の引き摺り鐘の写真（パブリックドメイン）をお手本にした。「昔の鐘」は、その写真を加工した以前のシェルの絵。文字は Noto Sans JP / Noto Serif JP（SIL OFL）の輪郭を変形したもの
 - 鐘の音 `ghost/master/bonsyou.wav`: CC BY 2.1 JP（Jnn 様の滋賀県姨綺耶山長命寺の梵鐘を加工したもの）。NYSL / パブリックドメインではない。クレジットは `readme.md`、`OnMenu_About`、`site/index.html` の 3 か所にあり、消さない
 - システム辞書（yaya-dic）: Public Domain（Unlicense）
 - `yaya.dll`: 同梱の YAYA のライセンスに従う
@@ -70,7 +70,7 @@
 
 | スコープ | キャラクター | 使えるサーフェス |
 |---|---|---|
-| `\0` | 梵鐘 | 0（透明。鐘の絵は、着せ替え「鐘」の 1100〜1108 を重ねる） |
+| `\0` | 梵鐘 | 0（透明。鐘の絵は、着せ替え「鐘」の 1100〜1109 を重ねる） |
 | `\1` | 撞木 | 10（通常）。透明で、撞木の絵は、着せ替え「撞木」を重ねる |
 
 サーフェス番号と表情名は `shell/master/surfacetable.txt`、アニメーションは `shell/master/surfaces.txt`。
@@ -84,7 +84,7 @@ python devtools/svg/build.py
 ```
 
 - 要るもの: Python に fonttools、Pillow、playwright。Chrome。Windows 11 の Noto Sans JP / Noto Serif JP（`C:/Windows/Fonts`）。
-- `bell.py`（いつもの鐘）、`bells.py`（各地の鐘）、`rams.py`（撞木）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
+- `bell.py`（いつもの鐘）、`bells.py`（各地の鐘）、`rams.py`（撞木）、`photo.py`（昔のシェルの実写の鐘と撞木。元の絵は `devtools/svg/photo/`）、`effects.py`（エフェクトの絵）、`build.py`（書き出しと `surfaces.txt`）、`pen.py`（共通の道具）。SVG は `devtools/svg/out/` に残る。`devtools/` は nar と更新ファイルに入れない。
 - 鐘は 200x300、撞木は 260x300 のまま変えない。辞書（`SurfaceWidth` など）と、撞木の先が鐘に当たる位置が、この大きさに合わせてある。
 - `surfacetable.txt` は手で書く。番号を足したら、`__disabled` の一覧にも足す。
 
@@ -92,19 +92,20 @@ python devtools/svg/build.py
 
 `surface0.png` は透明で、着せ替え「鐘」（`mustselect`。必ずどれか一つ）のパーツを重ねる。スクリプトは `\![bind,鐘,道成寺,1]`。メニューの「鐘を差し替える」（`OnMenu_Bell`）からも、SSP の着せ替えメニューからも選べ、切り替えると `OnDressupChanged` が一言説明を出す（`BellNote`）。
 
-いつもの鐘、方広寺、平等院、知恩院、道成寺、聖徳大王神鐘、自由の鐘、ツァーリ・コロコル、釣鐘まんじゅう（`animation30`〜`38`、画像 1100〜1108）。道成寺だけは炎が揺れる（`animation134`。`addid` で一緒に着く。`bind+always` は最初のコマが出るまで何も描かないので、鐘そのものは普通の `bind` で敷いておく）。
+いつもの鐘、方広寺、平等院、知恩院、道成寺、聖徳大王神鐘、自由の鐘、ツァーリ・コロコル、釣鐘まんじゅう、昔の鐘（`animation30`〜`39`、画像 1100〜1109）。道成寺だけは炎が揺れる（`animation134`。`addid` で一緒に着く。`bind+always` は最初のコマが出るまで何も描かないので、鐘そのものは普通の `bind` で敷いておく）。
 
-- 名前は `shell/master/descript.txt`、`yaya_all.txt` の `BellNames` と `BellNote`、`bells.py` の `BELLS` で合わせる。利用者の選んだ着せ替えとして SSP が覚えるので、あとから変えない。
+- 名前は `shell/master/descript.txt`、`yaya_all.txt` の `BellNames` と `BellNote`、`bells.py` の `BELLS` で合わせる（「昔の鐘」は `photo.py` の `BELL`）。種類を足すときは、「昔の鐘」の 1109 と `animation39` を動かさない。利用者の選んだ着せ替えとして SSP が覚えるので、あとから変えない。
 - 鐘の左の縁は、高さ 206 のあたりで x=17〜24 に揃える（撞木の先が当たるところ）。
 - 立ち絵が要る素材（`.ukagaka/preview/sakura.png` など）は、`surface0.png` ではなく `surface1100.png` から取る。
 
 ### 撞木の着せ替え
 
-`surface10.png` も透明で、着せ替え「撞木」（`mustselect`、`kero.bindgroup40`〜`47`）を重ねる。いつもの撞木、冷凍マグロ、海老天、フランスパン、金属バット、ピコピコハンマー、猫の手、大根。メニューは「撞木を差し替える」（`OnMenu_Ram`）。
+`surface10.png` も透明で、着せ替え「撞木」（`mustselect`、`kero.bindgroup40`〜`48`）を重ねる。いつもの撞木、冷凍マグロ、海老天、フランスパン、金属バット、ピコピコハンマー、猫の手、大根、昔の撞木。メニューは「撞木を差し替える」（`OnMenu_Ram`）。
 
 - 絵は、縄（1000〜1015。11 コマを全種類で共用）と、撞くもの（1215、1235、…。1 種類 1 枚）に分かれていて、`element` で重ねたコマが 1200 + 20 × 種類。種類を足すときの絵は `rams.py` に 1 枚描けばよい。
-- 撞く動きは、種類ごとに `animation100`〜`107`。コマは `replace` で重ねる（透明なところも上書きするので、下の静止の絵が透けない）。
-- どの動きを再生するかは、辞書が決める（`RamAnimation`）。今の撞木は `OnNotifyDressupInfo` で覚える（`RamName`）。名前と**並び**を、`descript.txt`、`RamNames`、`RamNote`、`rams.py` の `RAMS` で合わせる。
+- 「昔の撞木」だけは、縄ごと 1 枚に写った実写のコマ（1360〜1370）で、`element` を使わない。`photo.py` の `RAM` は `RAMS` の数から決まるので、`RAMS` に種類を足すと番号と並びがずれる。そのときは `RAM` を 8 に固定し、新しい種類を 9 から始める。
+- 撞く動きは、種類ごとに `animation100`〜`108`。コマは `replace` で重ねる（透明なところも上書きするので、下の静止の絵が透けない）。
+- どの動きを再生するかは、辞書が決める（`RamAnimation`）。今の撞木は `OnNotifyDressupInfo` で覚える（`RamName`）。名前と**並び**を、`descript.txt`、`RamNames`、`RamNote`、`rams.py` の `RAMS`（「昔の撞木」は `photo.py`）で合わせる。
 - 金属バットのときは、2 回に 1 回、ホームラン（`\i[2051]`）になる（`EffectAnimation`）。
 
 ### エフェクト

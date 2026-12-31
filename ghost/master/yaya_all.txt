@@ -339,7 +339,7 @@ OnMenu_Bell
 //名前は shell/master/descript.txt の sakura.bindgroup*.name と合わせる
 BellNames : array
 {
-	('いつもの鐘','方広寺','平等院','知恩院','道成寺','聖徳大王神鐘','自由の鐘','ツァーリ・コロコル','釣鐘まんじゅう')
+	('いつもの鐘','方広寺','平等院','知恩院','道成寺','聖徳大王神鐘','自由の鐘','ツァーリ・コロコル','釣鐘まんじゅう','昔の鐘')
 }
 
 BellMenuItems
@@ -370,7 +370,7 @@ OnMenu_Ram
 //名前と並びは shell/master/descript.txt の kero.bindgroup*.name と合わせる
 RamNames : array
 {
-	('いつもの撞木','冷凍マグロ','海老天','フランスパン','金属バット','ピコピコハンマー','猫の手','大根')
+	('いつもの撞木','冷凍マグロ','海老天','フランスパン','金属バット','ピコピコハンマー','猫の手','大根','昔の撞木')
 }
 
 RamMenuItems
@@ -443,6 +443,9 @@ RamNote
 		when '大根' {
 			"撞いたあとは、おでんになります。\n役者のほうではありません。"
 		}
+		when '昔の撞木' {
+			"2011年から使っていた撞木です。\n倉庫から出してきました。"
+		}
 	}
 }
 
@@ -475,6 +478,9 @@ BellNote
 		}
 		when '釣鐘まんじゅう' {
 			"鐘ではありません。\nひとくち食べたのは誰ですか。"
+		}
+		when '昔の鐘' {
+			"2011年から吊ってあった、実写の鐘です。\n写っているのは、三井寺の弁慶の引き摺り鐘です。"
 		}
 	}
 }
@@ -520,7 +526,7 @@ OnCountCompleteMenu
 //------------------------------------------------------------------------------
 OnMenu_About
 {
-	"\_q\0\b[2,--fallback=0]\![set,autoscroll,disable]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページにある素材のお世話になっています。\n\n[half]シェル画像は、\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)をお手本にして、AI(Claude)が書いたPythonが座標から描いたSVGです。\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。"
+	"\_q\0\b[2,--fallback=0]\![set,autoscroll,disable]\![set,choicetimeout,0]\_a[http://ja.wikipedia.org/wiki/%E6%A2%B5%E9%90%98]Wikipedia - 梵鐘\_aのページにある素材のお世話になっています。\n\n[half]シェル画像は、\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Miidera-BenkeiGane-M2057.jpg]Fg2様の三井寺の弁慶の引き摺り鐘\_a(ライセンス/PublicDomain)をお手本にして、AI(Claude)が書いたPythonが座標から描いたSVGです。着せ替えの「昔の鐘」は、この写真を加工したものです。\n\n[half]鐘の音は\_a[http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Bonsyou5599.ogg]Jnn様の滋賀県姨綺耶山長命寺の梵鐘\_a(ライセンス/\_a[http://creativecommons.org/licenses/by/2.1/jp/deed.ja]CC 2.1 by\_a)を加工・ダウンサンプリングしたものを使用しています。\n\n[half]ライセンス表示も兼ねて、この場を借りて謝辞を申し上げます。ありがとうございます、そして、こんなネタアプリに使ってごめんなさい。"
 	--
 	AYATEMPLATE.MenuItem('戻る','OnMouseDoubleClick',150)
 	--

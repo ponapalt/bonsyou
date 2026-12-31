@@ -12,6 +12,7 @@ sys.dont_write_bytecode = True
 import bell
 import bells
 import effects
+import photo
 import rams
 from pen import path, render, svg
 
@@ -266,7 +267,7 @@ def parts(i):
 def dressup():
     """着せ替え「鐘」（animation30 から）。名前は descript.txt に書く。surface0 は透明。"""
     out = []
-    for k, i in enumerate(bells.BELLS):
+    for k, i in enumerate((*bells.BELLS, photo.BELL)):
         out += [f'animation{30 + k}.interval,bind', f'animation{30 + k}.pattern0,add,{i},0,0,0', '']
     # 道成寺の炎。descript.txt の addid で 34 と一緒に着く。34 が常に敷いてあるので、コマの切れ目でも鐘は消えない
     out.append('animation134.interval,bind+always')
@@ -292,10 +293,10 @@ def ram_dressup():
     seq = [(1001, 0), (1002, 30), (1003, 30), (1004, 30), (1005, 30), (1004, 200), (1003, 10), (1002, 10), (1001, 10),
            (1000, 10), (1011, 10), (1012, 10), (1013, 10), (1014, 10), (1015, 10), (1014, 500), (1013, 50), (1012, 50),
            (1011, 50), (1000, 50)]
-    out = []
-    for k in range(len(rams.RAMS)):
+    out, kinds = [], (*range(len(rams.RAMS)), photo.RAM)
+    for k in kinds:
         out += [f'animation{40 + k}.interval,bind', f'animation{40 + k}.pattern0,add,{ram(k, 1000)},0,0,0', '']
-    for k in range(len(rams.RAMS)):
+    for k in kinds:
         # replace は透明なところも上書きするので、下に敷いた静止の絵が透けない
         out.append(f'animation{100 + k}.interval,none')
         out += [f'animation{100 + k}.pattern{m},replace,{ram(k, s)},{t},0,0' for m, (s, t) in enumerate(seq)]
@@ -360,6 +361,9 @@ if __name__ == '__main__':
     for s, _, name in jobs:
         (OUT / f'{name}.svg').write_text(s, encoding='utf-8', newline='\n')
     render([(s, size, SHELL / f'{name}.png') for s, size, name in jobs] + [(night(), (120, 113), OUT / 'night.png')])
+    photo.draw_bell().save(SHELL / f'surface{photo.BELL}.png', optimize=True)
+    for s in SWING:
+        photo.draw_ram(s).save(SHELL / f'surface{ram(photo.RAM, s)}.png', optimize=True)
     (SHELL / 'surfaces.txt').write_text(surfaces(), encoding='utf-8', newline='\n')
     shutil.copyfile(SHELL / 'surface1100.png', ROOT / '.ukagaka/preview/sakura.png')
     standing().save(ROOT / '.ukagaka/preview/kero.png', optimize=True)
