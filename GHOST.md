@@ -10,7 +10,7 @@
 - 作者: SSP BUGTRAQ & Claudia（2011 年末公開）
 - 配布先・ネットワーク更新の URL: https://ponadocs.shillest.net/bonsyou/ （GitHub Pages。nar は GitHub Releases の `latest`）
 - 元にしたテンプレート: YAYA ゴーストテンプレート（紺野ややめ）。辞書の `AYATEMPLATE.*` は、そのテンプレート由来の共通処理
-- SHIORI: YAYA 6（`yaya.dll` 6.8.6.0 = Tc608-6）。テキストファイルの文字コードは、辞書も `descript.txt`、`install.txt`、`surfaces.txt`、`surfacetable.txt` も、すべて UTF-8（BOM なし、改行 LF。もとは Shift_JIS だったものを変換した）
+- SHIORI: YAYA 6（`yaya.dll` 6.8.12.0 = Tc608-12）。テキストファイルの文字コードは、辞書も `descript.txt`、`install.txt`、`surfaces.txt`、`surfacetable.txt` も、すべて UTF-8（BOM なし、改行 LF。もとは Shift_JIS だったものを変換した）
 - YAYA の仕様書: https://yaya-shiori.github.io/yaya-docs/
 
 もともと SVN（`svn://svn.shillest.net/bonsyou/trunk`、r6 以降の作業コピー）で管理していたものを、GitHub に移した。
